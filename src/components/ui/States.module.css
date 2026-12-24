@@ -1,0 +1,82 @@
+.state {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+  padding: 3rem 1.5rem;
+  text-align: center;
+}
+.compact {
+  padding: 1.25rem;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--color-text-muted);
+}
+.title {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+}
+.description {
+  max-width: 42ch;
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+.action {
+  margin-top: 0.6rem;
+}
+.iconWrap {
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  color: var(--sage-ink);
+  background: color-mix(in srgb, var(--sage) 10%, var(--white-paper));
+}
+.iconError {
+  color: var(--wine);
+  background: color-mix(in srgb, var(--rose) 18%, var(--white-paper));
+}
+.loader {
+  display: flex;
+  gap: 0.4rem;
+}
+.loader span {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--wine);
+  opacity: 0.25;
+  animation: pulse 1.2s var(--ease-paper) infinite;
+}
+.loader span:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.loader span:nth-child(3) {
+  animation-delay: 0.3s;
+}
+@keyframes pulse {
+  40% {
+    opacity: 1;
+  }
+}
+.skeleton {
+  display: grid;
+  gap: 0.6rem;
+}
+.skeleton span {
+  display: block;
+  height: 0.85rem;
+  border-radius: 4px;
+  background: linear-gradient(90deg, var(--parchment) 0%, var(--ivory-deep) 50%, var(--parchment) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}

@@ -1,0 +1,107 @@
+.dialog {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  max-width: calc(100vw - 1.5rem);
+  max-height: calc(100dvh - 1.5rem);
+  color: var(--color-text);
+  overflow: visible;
+}
+.dialog::backdrop {
+  background: rgb(40 28 26 / 0.45);
+  backdrop-filter: blur(2px);
+}
+.dialog[open] {
+  animation: dialogIn var(--dur-base) var(--ease-paper);
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 1.5rem);
+  background: var(--white-paper);
+  background-image: var(--texture-paper);
+  border-radius: var(--radius-l);
+  box-shadow: var(--shadow-lift);
+  overflow: hidden;
+}
+.sm {
+  width: 26rem;
+}
+.md {
+  width: 36rem;
+}
+.lg {
+  width: 52rem;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 0.75rem 1.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.title {
+  font-size: var(--step-2);
+}
+.description {
+  margin-top: 0.35rem;
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+.close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: -0.4rem -0.4rem 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+}
+.close:hover {
+  background: color-mix(in srgb, var(--espresso) 7%, transparent);
+}
+.body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--parchment) 35%, transparent);
+}
+
+/* Drawer variant */
+.drawer {
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(22rem, 88vw);
+}
+.drawer .panel {
+  height: 100%;
+  max-height: none;
+  border-radius: 0;
+}
+.drawer[open] {
+  animation: drawerIn var(--dur-base) var(--ease-paper);
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+}
+@keyframes drawerIn {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}

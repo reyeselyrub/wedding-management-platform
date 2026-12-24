@@ -1,0 +1,365 @@
+/* ──────────────────────────────────────────────────────────────
+   The invitation suite (after the envelope opens)
+   Lace letter + striped photo card against ivy, then "Enter our wedding".
+   (The flat-lay + formal card scene is now the homepage hero.)
+   ────────────────────────────────────────────────────────────── */
+.suite {
+  overflow-x: clip;
+  transition:
+    opacity var(--dur-cinematic) var(--ease-paper),
+    transform var(--dur-cinematic) var(--ease-paper);
+}
+.suite[data-leaving] {
+  opacity: 0;
+  transform: translate3d(0, -6vh, 0);
+}
+
+/* ── Scene I ───────────────────────────────────────────────── */
+.letterScene {
+  position: relative;
+  isolation: isolate;
+  /* The whole screen: the letter, the photo card and, beneath them, the way
+     into the website. */
+  min-height: 100svh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  justify-items: center;
+  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) clamp(2.5rem, 6vh, 3.5rem);
+  overflow: hidden;
+  outline: none;
+}
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: #27311f;
+}
+.backdropPhoto {
+  position: absolute;
+  inset: -8% 0;
+  /* The ivy façade is a bright daytime photograph: muted and deepened so the
+     ivory and burgundy stationery stays the brightest thing on screen. */
+  /* A whisper of blur hides the enlargement on tall phone screens and reads
+     as a soft photographic depth of field behind the paper. */
+  filter: saturate(0.92) brightness(0.68) contrast(1.05) blur(1px);
+  will-change: transform;
+}
+@media (min-width: 48rem) {
+  .backdropPhoto {
+    filter: saturate(0.92) brightness(0.66) contrast(1.05) blur(0.6px);
+    inset: -8% -1%;
+  }
+}
+/* A wine-tinted dusk over the façade, darker at the edges, to keep the
+   romantic evening mood of the suite. */
+.backdropScrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 50%, rgb(30 12 16 / 0.05) 0%, rgb(22 10 12 / 0.6) 100%),
+    linear-gradient(180deg, rgb(48 16 22 / 0.4), rgb(40 18 20 / 0.18) 35%, rgb(26 12 12 / 0.45)),
+    rgb(70 24 32 / 0.12);
+}
+
+.spread {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, 60rem);
+}
+
+/* The lace letter */
+.laceCard {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 25rem);
+  transform: rotate(-1.5deg);
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25)) drop-shadow(0 22px 28px rgb(8 12 6 / 0.45));
+  animation: letterRise var(--dur-cinematic) var(--ease-paper) both;
+}
+.laceCardPaper {
+  --scallop: 20px;
+  padding: 15px;
+  background:
+    radial-gradient(ellipse at 30% 20%, rgb(255 255 255 / 0.07), transparent 60%),
+    var(--texture-paper),
+    #6b2830;
+}
+.lace {
+  --scallop: 13px;
+  padding: clamp(1.1rem, 4vw, 1.6rem) clamp(1rem, 4vw, 1.5rem);
+  /* eyelet lace: two offset grids of punched holes on ivory */
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22' viewBox='0 0 22 22'%3E%3Cg fill='none' stroke='%23a07f5c' stroke-opacity='.55' stroke-width='.6'%3E%3Cpath d='M0 0L7.6 7.6M14.4 14.4L22 22M22 0L14.4 7.6M7.6 14.4L0 22'/%3E%3Ccircle cx='11' cy='11' r='3.4'/%3E%3Cpath d='M11 7.6c1.4-2 1.4-3.6 0-4.8-1.4 1.2-1.4 2.8 0 4.8ZM11 14.4c1.4 2 1.4 3.6 0 4.8-1.4-1.2-1.4-2.8 0-4.8ZM7.6 11c-2 1.4-3.6 1.4-4.8 0 1.2-1.4 2.8-1.4 4.8 0ZM14.4 11c2 1.4 3.6 1.4 4.8 0-1.2-1.4-2.8-1.4-4.8 0Z'/%3E%3Ccircle cx='11' cy='11' r='1.2' fill='%23a07f5c'/%3E%3Ccircle cx='0' cy='0' r='1.7'/%3E%3Ccircle cx='22' cy='0' r='1.7'/%3E%3Ccircle cx='0' cy='22' r='1.7'/%3E%3Ccircle cx='22' cy='22' r='1.7'/%3E%3C/g%3E%3C/svg%3E") center / 22px 22px,
+    linear-gradient(180deg, #f6eee0, #efe4d1);
+}
+.garland {
+  display: block;
+  width: 62%;
+  margin: 0 auto 0.65rem;
+  color: #b9a37e;
+  filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.9));
+}
+.garlandBottom {
+  margin: 0.65rem auto 0;
+  transform: scaleY(-1);
+}
+.note {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: clamp(1.25rem, 5vw, 1.9rem) clamp(1rem, 4vw, 1.6rem) clamp(1.1rem, 4vw, 1.5rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.6), transparent 60%),
+    var(--texture-paper),
+    var(--white-paper);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent),
+    0 1px 3px rgb(60 40 30 / 0.12);
+}
+.note::before {
+  content: '';
+  position: absolute;
+  inset: 6px;
+  border: 1px dashed color-mix(in srgb, var(--rose) 65%, transparent);
+  pointer-events: none;
+}
+.noteEyebrow {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 600;
+  font-style: italic;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-ink);
+}
+.greeting {
+  font-family: var(--font-script);
+  font-size: clamp(1.9rem, 7vw, 2.6rem);
+  color: var(--wine);
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.opening {
+  display: grid;
+  gap: 0.55rem;
+  max-width: 28ch;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--espresso);
+}
+.opening p {
+  animation: ink 1.6s var(--ease-paper) both;
+  animation-delay: calc(900ms + var(--line) * 650ms);
+}
+.reply {
+  padding-top: 0.75rem;
+  border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+}
+/* The approved postmark, struck lightly over the letter's top-right corner,
+   half on the lace and half off (as on the asset board, "III · The letter"). */
+.postmark {
+  position: absolute;
+  z-index: 3;
+  width: clamp(4.75rem, 17vw, 6.25rem);
+  right: 0.35rem;
+  top: 0.2rem;
+  rotate: 12deg;
+  opacity: 0.92;
+  pointer-events: none;
+  animation: stampIn 700ms var(--ease-settle) 1.6s both;
+}
+/* The approved curved tulip stem, climbing the letter's left margin. */
+.stem {
+  position: absolute;
+  z-index: 3;
+  width: clamp(4rem, 12vw, 6rem);
+  left: -2.1rem;
+  bottom: -0.9rem;
+  transform-origin: bottom center;
+  animation: sway 9s ease-in-out infinite;
+  --sway-from: -4deg;
+  --sway-to: 0deg;
+  pointer-events: none;
+}
+
+/* The striped photo card */
+.photoCard {
+  --tuck-from: translate3d(-10%, -55%, 0) rotate(-4deg);
+  position: relative;
+  z-index: 3;
+  width: min(80%, 17.5rem);
+  margin-top: -3.25rem;
+  justify-self: end;
+  transform: rotate(6deg);
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)) drop-shadow(0 18px 24px rgb(8 12 6 / 0.45));
+  animation: tuckOut 1.3s var(--ease-paper) 0.8s both;
+}
+.stripes {
+  --scallop: 22px;
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.85rem;
+  padding: 2rem 1.6rem 1.6rem;
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.06), transparent 45%),
+    var(--texture-paper),
+    repeating-linear-gradient(90deg, #6e2b33 0 24px, #5c2128 24px 48px);
+}
+.booth {
+  width: 80%;
+  margin: 0;
+  transform: rotate(-2.5deg);
+}
+.moreInfo {
+  font-family: var(--font-ui);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--rose-soft);
+  white-space: nowrap;
+}
+.postage {
+  width: 48%;
+  margin-left: -8%;
+  rotate: -4deg;
+}
+.stamp {
+  width: 100%;
+  overflow: visible;
+  animation: stampIn 700ms var(--ease-settle) 2s both;
+}
+.heart {
+  position: absolute;
+  right: 1.3rem;
+  bottom: 1.4rem;
+  width: 1.6rem;
+  color: var(--rose-soft);
+  opacity: 0.75;
+}
+
+/* "Enter our wedding": centred beneath the letter and the photo card. A thin
+   ivory keyline and soft shadow lift the burgundy button off the dark ivy. */
+.enterRow {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(1.75rem, 4.5vh, 2.75rem);
+  animation: enterIn 900ms var(--ease-paper) 1.8s both;
+}
+.enter {
+  box-shadow:
+    0 0 0 1px rgb(251 248 242 / 0.55),
+    0 0 0 5px rgb(251 248 242 / 0.08),
+    0 12px 26px -8px rgb(10 6 6 / 0.6);
+}
+@keyframes enterIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@media (max-width: 22.5rem) {
+  .laceCardPaper {
+    --scallop: 16px;
+    padding: 11px;
+  }
+  .lace {
+    padding: 0.85rem 0.7rem;
+  }
+}
+
+@media (min-width: 56rem) {
+  .spread {
+    grid-template-columns: minmax(0, 29rem) minmax(0, 22rem);
+    justify-content: center;
+    align-items: center;
+  }
+  .laceCard {
+    width: 100%;
+  }
+  .laceCardPaper {
+    --scallop: 26px;
+  }
+  .photoCard {
+    --tuck-from: translate3d(-62%, 2%, 0) rotate(-1deg);
+    z-index: 1;
+    width: 100%;
+    margin: 2.5rem 0 0 -2.75rem;
+    transform: rotate(8deg);
+  }
+  .stripes {
+    padding: 2.6rem 2rem 2rem;
+  }
+}
+
+@keyframes letterRise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 7vh, 0) rotate(-4deg) scale(0.97);
+  }
+}
+@keyframes tuckOut {
+  from {
+    opacity: 0;
+    transform: var(--tuck-from);
+  }
+  30% {
+    opacity: 1;
+  }
+}
+@keyframes stampIn {
+  from {
+    opacity: 0;
+    transform: rotate(-12deg) scale(1.25);
+  }
+}
+@keyframes ink {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+/* Short desktop and laptop screens: scale the stationery down a little so the
+   letter, the photo card and "Enter our wedding" all fit in one screen. */
+@media (min-width: 56rem) and (max-height: 880px) {
+  .spread {
+    zoom: 0.9;
+  }
+  .letterScene {
+    padding-block: 1.75rem;
+  }
+  .enterRow {
+    margin-top: 1.5rem;
+  }
+}
+@media (min-width: 56rem) and (max-height: 800px) {
+  .spread {
+    zoom: 0.8;
+  }
+}
+@media (min-width: 56rem) and (max-height: 700px) {
+  .spread {
+    zoom: 0.7;
+  }
+}

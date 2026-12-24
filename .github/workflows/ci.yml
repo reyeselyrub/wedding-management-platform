@@ -1,0 +1,131 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: '22'
+
+jobs:
+  application-quality:
+    name: Typecheck, Lint, Unit & Runtime Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: TypeScript strict typecheck
+        run: npm run typecheck
+
+      - name: ESLint (src, worker, tests)
+        run: npm run lint
+
+      - name: Circular dependency check
+        run: npm run check:cycles
+
+      - name: Dependency vulnerability gate (high/critical)
+        run: npm audit --audit-level=high
+
+      - name: Frontend Vitest suite
+        run: npm test
+
+      - name: Worker unit & workerd runtime suite
+        run: npm run test:worker
+
+  build-verification:
+    name: Builds, Isolation Gate & Worker Dry-Run
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Build production frontend
+        run: npm run build
+
+      - name: Verify production bundle isolation (zero source maps & demo markers)
+        run: npm run verify:prod-bundle
+
+      - name: Build standalone portfolio demo
+        run: npm run build:demo
+
+      - name: Cloudflare Worker bundle dry-run
+        run: npx wrangler deploy --dry-run --outdir .wrangler/dry-run
+
+      - name: Clean temporary dry-run output
+        if: always()
+        run: rm -rf .wrangler/dry-run
+
+  database-and-integration:
+    name: PostgreSQL pgTAP & Real Integration Suite
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@08eba0b27e820071cde6df949e0beb9ba4906955 # v4.3.0
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+
+      - name: Install dependencies cleanly
+        run: npm ci
+
+      - name: Start local Supabase stack (PostgreSQL, Auth, Mailpit)
+        run: npx supabase start --exclude studio,realtime,storage-api,imgproxy,edge-runtime,logflare,vector,supavisor
+
+      - name: Reset database and apply all migrations + dev seed
+        run: npm run db:reset
+
+      - name: Run PostgreSQL pgTAP test suites
+        run: npm run db:test
+
+      - name: Verify generated database types are up to date
+        run: |
+          npm run db:types
+          git diff --exit-code -- src/types/database.generated.ts
+
+      - name: Run real workerd + Supabase + Mailpit integration suite
+        run: npm run test:integration
+
+      - name: Stop local Supabase stack
+        if: always()
+        run: npx supabase stop --no-backup || true

@@ -1,0 +1,60 @@
+.region {
+  position: fixed;
+  inset: auto 1rem 1rem auto;
+  z-index: 900;
+  display: grid;
+  gap: 0.5rem;
+  width: min(24rem, calc(100vw - 2rem));
+  pointer-events: none;
+}
+.toast {
+  pointer-events: auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: var(--radius-m);
+  background: var(--espresso);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  box-shadow: var(--shadow-lift);
+  animation: toastIn var(--dur-base) var(--ease-paper);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 1.35rem;
+  height: 1.35rem;
+  border-radius: 50%;
+  background: var(--sage);
+  color: var(--espresso);
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+.toast[data-tone='error'] .mark {
+  background: var(--rose);
+}
+.toast[data-tone='info'] .mark {
+  background: var(--parchment);
+}
+.close {
+  border: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.7;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding: 0 0.25rem;
+}
+.close:hover {
+  opacity: 1;
+}
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}

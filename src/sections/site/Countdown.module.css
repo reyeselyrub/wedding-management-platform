@@ -1,0 +1,134 @@
+/* Continues the deep-wine spread from the welcome note. */
+.section {
+  position: relative;
+  padding: clamp(1.5rem, 4vw, 2.5rem) var(--gutter) clamp(4rem, 9vw, 6.5rem);
+  background: var(--texture-paper), var(--wine-velvet);
+  text-align: center;
+}
+.card {
+  position: relative;
+  width: min(100%, 60rem);
+  margin-inline: auto;
+  padding: clamp(2.75rem, 7vw, 4.5rem) clamp(1rem, 4vw, 3rem);
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.35), transparent 65%),
+    var(--texture-paper),
+    var(--parchment);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 28px 44px -24px rgb(0 0 0 / 0.65);
+}
+/* stitched border */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: clamp(8px, 1.4vw, 14px);
+  border: 1px dashed color-mix(in srgb, var(--gold) 55%, transparent);
+  pointer-events: none;
+}
+/* Approved curved tulip stem, rising from the card's lower-left corner
+   (replaces the old fern). */
+.fernLeft {
+  position: absolute;
+  width: clamp(4.5rem, 12vw, 6.5rem);
+  left: clamp(0.25rem, 1.5vw, 1rem);
+  bottom: -0.5rem;
+  rotate: -8deg;
+  pointer-events: none;
+}
+/* Phones: the tiles fill the card's lower half, so the stem tucks into the top-left
+   corner instead, mirroring the heart on the right. */
+@media (max-width: 39.99rem) {
+  .fernLeft {
+    width: 2rem;
+    top: 0.75rem;
+    bottom: auto;
+    left: 0.85rem;
+    rotate: -6deg;
+  }
+}
+.heart {
+  position: absolute;
+  width: 1.5rem;
+  right: clamp(1.5rem, 4vw, 2.75rem);
+  top: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--wine);
+  opacity: 0.55;
+  transform: rotate(12deg);
+}
+.inner {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1.25rem;
+}
+.title {
+  font-size: var(--step-3);
+  font-weight: 400;
+}
+.title :global(.script) {
+  color: var(--wine);
+  font-size: 1.05em;
+}
+.units {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.4rem, 2vw, 1.25rem);
+  width: min(100%, 36rem);
+  margin-top: 0.4rem;
+}
+/* tear-off calendar leaves, each pinned at a slightly different angle */
+.unit {
+  position: relative;
+  display: grid;
+  gap: 0.35rem;
+  padding: clamp(1rem, 3.4vw, 1.5rem) 0.25rem clamp(0.8rem, 3vw, 1.2rem);
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.035), transparent 18%),
+    var(--white-paper);
+  box-shadow:
+    0 1px 1px rgb(50 43 40 / 0.08),
+    0 10px 18px -10px rgb(50 43 40 / 0.35);
+}
+.unit:nth-child(odd) {
+  transform: rotate(-0.8deg);
+}
+.unit:nth-child(even) {
+  transform: rotate(0.7deg) translateY(2px);
+}
+/* binding: two punched holes */
+.unit::before {
+  content: '';
+  position: absolute;
+  top: 0.45rem;
+  left: 50%;
+  width: 1.6rem;
+  height: 0.32rem;
+  translate: -50% 0;
+  background:
+    radial-gradient(circle, var(--parchment-deep) 0 58%, transparent 62%) left / 0.32rem 0.32rem no-repeat,
+    radial-gradient(circle, var(--parchment-deep) 0 58%, transparent 62%) right / 0.32rem 0.32rem no-repeat;
+}
+.value {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1;
+  color: var(--wine);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.label {
+  font-family: var(--font-ui);
+  font-size: clamp(0.55rem, 2vw, 0.68rem);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+}
+.message {
+  max-width: 40ch;
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--espresso-soft);
+}

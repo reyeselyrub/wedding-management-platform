@@ -1,0 +1,137 @@
+.section {
+  padding: var(--space-section) 0;
+}
+/* Each entry has its own column for the time, the icon and the text, so the
+   script times can never run into the circles. The columns are shared by all
+   entries (subgrid), so every icon sits on the same vertical line whatever the
+   length of its time label. */
+.timeline {
+  --marker: 3rem;
+  --line: color-mix(in srgb, var(--gold) 60%, transparent);
+  display: grid;
+  grid-template-columns: max-content var(--marker) minmax(0, 1fr);
+  column-gap: 1rem;
+}
+.item {
+  position: relative;
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+  align-items: center;
+  padding: 0.85rem 0;
+}
+/* The thread of the timeline: one segment per entry, in the icon column, so it
+   always passes through the centre of every circle. It reaches into the
+   entry's padding to meet the next segment; the first and last segments start
+   and stop at their circle. */
+.item::before {
+  content: '';
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  align-self: stretch;
+  width: 1px;
+  margin-block: -0.85rem;
+  background: var(--line);
+}
+.item:first-child::before {
+  background: linear-gradient(transparent 50%, var(--line) 50%);
+}
+.item:last-child::before {
+  background: linear-gradient(var(--line) 50%, transparent 50%);
+}
+.time {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-script);
+  font-size: clamp(1.25rem, 4.6vw, 1.6rem);
+  line-height: 1.2;
+  color: var(--wine);
+  text-align: right;
+  white-space: nowrap;
+}
+.marker {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--marker);
+  border-radius: 50%;
+  background: var(--ivory);
+  border: 1px solid color-mix(in srgb, var(--gold) 70%, transparent);
+  color: var(--wine);
+}
+.body {
+  grid-column: 3;
+  grid-row: 1;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--step-2);
+  font-weight: 500;
+}
+.description {
+  color: var(--espresso-soft);
+  font-size: var(--step--1);
+}
+.flourish {
+  display: block;
+  width: clamp(12.5rem, 40vw, 17rem);
+  margin: 2.5rem auto 0;
+}
+
+/* Small phones: the time moves above the title, in the text column, so the
+   icon and the words keep their full width. */
+@media (max-width: 30rem) {
+  .timeline {
+    --marker: 2.75rem;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .item {
+    grid-template-columns: var(--marker) minmax(0, 1fr);
+    column-gap: 0.9rem;
+    row-gap: 0.1rem;
+    align-items: start;
+  }
+  /* Circles sit at the top of each entry here, so the segments are measured
+     from the top. */
+  .item::before,
+  .item:first-child::before,
+  .item:last-child::before {
+    position: absolute;
+    grid-column: auto;
+    grid-row: auto;
+    top: 0;
+    bottom: 0;
+    left: calc(var(--marker) / 2);
+    margin: 0;
+    translate: -50% 0;
+    background: var(--line);
+  }
+  .item:first-child::before {
+    top: calc(0.85rem + var(--marker) / 2);
+  }
+  .item:last-child::before {
+    bottom: auto;
+    height: calc(0.85rem + var(--marker) / 2);
+  }
+  .time {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    font-size: 1.3rem;
+    line-height: 1.1;
+  }
+  .marker {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+  .body {
+    grid-column: 2;
+    grid-row: 2;
+  }
+}

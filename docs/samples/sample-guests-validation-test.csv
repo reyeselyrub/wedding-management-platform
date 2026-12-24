@@ -1,0 +1,7 @@
+Household,First name,Last name,Email,Phone,Child,Plus one,Tags,Notes
+Ashworth,Clementine,Ashworth,clementine.ashworth@example.com,+44 7700 900711,,no,friends,Valid row
+Ashworth,Felix,Ashworth,,,,,friends,Valid spouse row
+Ibsen,Nils,Ibsen,nils.ibsen@invalid-email,,,yes,work,Invalid email example
+Moreno,,Moreno,lucia.moreno@example.com,,,,work,Missing first name example
+=SUM(1+1),Formula,Test,formula.test@example.com,,,,test,Formula injection protection example
+Vance,Eliza,Vance,eliza.vance@example.com,,,,university,Existing guest duplicate example

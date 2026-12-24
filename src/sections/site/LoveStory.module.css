@@ -1,0 +1,135 @@
+.section {
+  /* Less space below the last chapter (The Proposal): the next section
+     brings its own generous top padding. The top space is split in two by
+     the lead divider (see .leadDivider). */
+  --story-lead: clamp(2.75rem, 1.75rem + 3.5vw, 5rem);
+  padding: var(--story-lead) 0 clamp(2.5rem, 1.5rem + 3vw, 4.5rem);
+  background:
+    radial-gradient(ellipse at 10% 0%, color-mix(in srgb, var(--rose-soft) 30%, transparent), transparent 50%),
+    var(--color-bg);
+}
+.leadDivider {
+  margin-bottom: var(--story-lead);
+}
+.chapters {
+  position: relative;
+  display: grid;
+  gap: clamp(3.5rem, 9vw, 6rem);
+}
+/* the thread connecting the chapters */
+.chapters::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 2rem;
+  bottom: 2rem;
+  width: 1px;
+  background: repeating-linear-gradient(180deg, color-mix(in srgb, var(--gold) 70%, transparent) 0 6px, transparent 6px 12px);
+  display: none;
+}
+.chapter {
+  display: grid;
+  gap: 1.5rem;
+  align-items: center;
+}
+.media {
+  position: relative;
+  justify-self: center;
+  width: min(78vw, 22rem);
+}
+.polaroid {
+  padding: 0.75rem 0.75rem 3rem;
+  background: var(--white-paper);
+  box-shadow: var(--shadow-paper);
+  rotate: var(--tilt);
+}
+.photo {
+  filter: sepia(0.18) contrast(1.02);
+}
+.caption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.7rem;
+  text-align: center;
+  font-family: var(--font-script);
+  font-size: 1.5rem;
+  color: var(--espresso-soft);
+}
+/* Oval mount: a very light, close paper shadow (the card is lying on the
+   page, not floating above it). */
+.oval {
+  padding: 0.9rem;
+  border-radius: 50%;
+  background: var(--white-paper);
+  box-shadow:
+    0 0.5px 1px rgb(50 43 40 / 0.1),
+    0 3px 6px -3px rgb(50 43 40 / 0.12),
+    0 10px 16px -12px rgb(50 43 40 / 0.14),
+    inset 0 0 0 1px color-mix(in srgb, var(--gold) 55%, transparent);
+  rotate: var(--tilt);
+}
+.oval .photo {
+  border-radius: 50%;
+  aspect-ratio: 3 / 4 !important;
+}
+.tucked {
+  position: absolute;
+  width: 2.75rem;
+  right: -1.1rem;
+  bottom: -1.75rem;
+  transform: rotate(24deg);
+  z-index: 2;
+  pointer-events: none;
+}
+.text {
+  position: relative;
+  display: grid;
+  gap: 0.6rem;
+  text-align: center;
+  justify-items: center;
+}
+.stampWrap {
+  margin-bottom: 0.25rem;
+}
+.date {
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  color: var(--wine);
+  line-height: 1;
+}
+.title {
+  font-size: var(--step-3);
+  font-weight: 400;
+  margin: 0.25rem 0 0.75rem;
+}
+.body {
+  max-width: 40ch;
+  color: var(--espresso-soft);
+  font-size: var(--step-0);
+  margin-inline: auto;
+}
+
+@media (min-width: 52rem) {
+  .chapters::before {
+    display: block;
+  }
+  .chapter {
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(3rem, 7vw, 6rem);
+  }
+  .chapter[data-side='right'] .media {
+    order: 2;
+  }
+  .text {
+    text-align: left;
+    justify-items: start;
+  }
+  .body {
+    margin-inline: 0;
+  }
+  .chapter[data-side='right'] .text {
+    text-align: right;
+    justify-items: end;
+  }
+}

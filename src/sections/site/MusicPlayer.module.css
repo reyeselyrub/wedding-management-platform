@@ -1,0 +1,355 @@
+/* Striped wallpaper, like the lining of a record sleeve. */
+.section {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(4.5rem, 10vw, 8rem) var(--gutter);
+  background:
+    radial-gradient(ellipse 90% 80% at 50% 50%, transparent 40%, rgb(30 12 20 / 0.45) 100%),
+    var(--texture-paper),
+    repeating-linear-gradient(90deg, var(--plum) 0 clamp(36px, 4.6vw, 66px), var(--plum-deep) clamp(36px, 4.6vw, 66px) clamp(72px, 9.2vw, 132px));
+}
+.layout {
+  display: grid;
+  gap: clamp(2.5rem, 6vw, 3.5rem);
+  align-items: center;
+  justify-items: center;
+  width: min(100%, var(--content));
+  margin-inline: auto;
+}
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: 1fr 1fr;
+    justify-items: stretch;
+    gap: 0;
+  }
+}
+
+/* The turntable, photographed on a white mat with its sleeve behind it */
+.player {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 26rem);
+  justify-self: center;
+}
+@media (min-width: 52rem) {
+  .player {
+    width: min(100%, 29rem);
+    justify-self: end;
+    margin-right: -2rem;
+  }
+}
+.deck {
+  position: relative;
+}
+.sleeve {
+  position: absolute;
+  z-index: 0;
+  inset: -6% -8% 14% 22%;
+  display: grid;
+  align-content: end;
+  justify-items: end;
+  gap: 0.2rem;
+  padding: 1rem 1.1rem;
+  background:
+    radial-gradient(circle at 80% 20%, rgb(255 255 255 / 0.12), transparent 50%),
+    var(--texture-paper),
+    var(--wine);
+  color: var(--rose-soft);
+  box-shadow: 0 16px 30px -16px rgb(0 0 0 / 0.6);
+  transform: rotate(9deg);
+  transition: transform 1.4s var(--ease-paper);
+}
+.sleeve::before {
+  /* ring wear on the sleeve */
+  content: '';
+  position: absolute;
+  inset: 12% 10% auto auto;
+  width: 62%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgb(255 255 255 / 0.12);
+}
+.deck[data-status='playing'] .sleeve {
+  transform: rotate(11deg) translate3d(5%, -3%, 0);
+}
+.sleeveSide {
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+}
+.sleeveNames {
+  font-family: var(--font-script);
+  font-size: clamp(1.1rem, 3.4vw, 1.4rem);
+  line-height: 1.1;
+}
+.sleeveYear {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+}
+.mat {
+  position: relative;
+  z-index: 1;
+  padding: clamp(0.6rem, 1.8vw, 1rem);
+  background: #fbf8f2;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 26px 40px -20px rgb(20 6 12 / 0.7);
+  transform: rotate(-5deg);
+}
+
+/* Record player plinth: walnut veneer + linen top */
+.plinth {
+  position: relative;
+  aspect-ratio: 1.08;
+  padding: 7%;
+  border-radius: 10px;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.08), transparent 30%),
+    repeating-linear-gradient(92deg, #5b3a2a 0 3px, #643f2e 3px 7px, #573626 7px 9px);
+  box-shadow:
+    inset 0 0 0 6px #4a2e21,
+    inset 0 0 0 7px rgb(255 255 255 / 0.08),
+    0 2px 6px rgb(0 0 0 / 0.25);
+}
+.plinth::before {
+  /* linen deck */
+  content: '';
+  position: absolute;
+  inset: 5%;
+  border-radius: 6px;
+  background: var(--parchment) var(--texture-paper);
+  box-shadow: inset 0 2px 6px rgb(0 0 0 / 0.25);
+}
+.record {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 84%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  margin: 1% 0 0 2%;
+}
+.record:disabled {
+  cursor: not-allowed;
+}
+.vinyl {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 0 31%, rgb(255 255 255 / 0.04) 31.5% 32%, transparent 32.5%),
+    repeating-radial-gradient(circle, #1d1717 0 1.2px, #2a2222 1.3px 2.4px),
+    #1d1717;
+  box-shadow:
+    0 6px 14px rgb(0 0 0 / 0.4),
+    inset 0 0 0 2px #110d0d;
+  display: grid;
+  place-items: center;
+  animation: spin 1.8s linear infinite;
+  animation-play-state: paused;
+}
+.vinyl::after {
+  /* light sheen that does NOT rotate visually distinctively */
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 30deg, transparent 0 12%, rgb(255 255 255 / 0.1) 16%, transparent 22% 62%, rgb(255 255 255 / 0.07) 66%, transparent 72%);
+}
+.plinth[data-status='playing'] .vinyl {
+  animation-play-state: running;
+}
+.label {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 38%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #1d1717 0 5%, var(--wine) 5.5%);
+  color: var(--ivory);
+  text-align: center;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.12);
+}
+.labelTitle {
+  font-family: var(--font-ui);
+  font-size: clamp(0.42rem, 1.6vw, 0.6rem);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  transform: translateY(-0.6rem);
+}
+.labelNames {
+  font-family: var(--font-script);
+  font-size: clamp(0.62rem, 2.4vw, 0.9rem);
+  transform: translateY(0.55rem);
+}
+.tonearm {
+  position: absolute;
+  z-index: 2;
+  right: 9%;
+  top: 9%;
+  width: 7%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d9cfc0 0 30%, #a59a8a 32% 100%);
+  box-shadow: 0 2px 4px rgb(0 0 0 / 0.35);
+  transform-origin: 50% 50%;
+  transition: transform 900ms var(--ease-paper);
+  transform: rotate(-4deg);
+}
+.tonearm::before {
+  content: '';
+  position: absolute;
+  left: 40%;
+  top: 50%;
+  width: 14%;
+  height: 520%;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #cfc5b6, #ece4d6, #b8ad9d);
+  transform-origin: top center;
+  transform: rotate(18deg);
+  box-shadow: 1px 2px 3px rgb(0 0 0 / 0.3);
+}
+.tonearm::after {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: 520%;
+  width: 70%;
+  height: 90%;
+  border-radius: 2px;
+  background: #3a302b;
+  transform: rotate(40deg);
+}
+.plinth[data-status='playing'] .tonearm,
+.plinth[data-status='loading'] .tonearm {
+  transform: rotate(16deg);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.copy {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  gap: 1rem;
+  justify-items: center;
+  width: min(100%, 30rem);
+  padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.5), transparent 60%),
+    var(--texture-paper),
+    var(--ivory);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.2),
+    0 28px 40px -22px rgb(20 6 12 / 0.75);
+}
+.copy::before {
+  content: '';
+  position: absolute;
+  inset: 10px;
+  border: 1px solid color-mix(in srgb, var(--gold) 40%, transparent);
+  pointer-events: none;
+}
+@media (min-width: 52rem) {
+  .copy {
+    justify-self: start;
+    margin-top: 3rem;
+  }
+}
+.flourish {
+  width: 7.5rem;
+  color: var(--gold);
+  margin-bottom: -0.25rem;
+}
+.title {
+  font-size: var(--step-4);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.track {
+  display: grid;
+  gap: 0.1rem;
+}
+.trackTitle {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--wine);
+}
+.artist {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+}
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--wine);
+  border-radius: 999px;
+  background: var(--wine);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.play:disabled,
+.iconButton:disabled,
+.volume:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.iconButton {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: 50%;
+  background: var(--white-paper);
+  color: var(--espresso);
+}
+.volume {
+  width: 8rem;
+  height: 44px;
+  accent-color: var(--wine);
+}
+.status {
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  color: var(--espresso-soft);
+  min-height: 1.3em;
+}
+.license {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+  font-style: italic;
+}

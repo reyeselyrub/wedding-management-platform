@@ -1,0 +1,30 @@
+.wrap {
+  display: grid;
+  gap: 0.45rem;
+}
+.top {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-ui);
+  font-size: 0.8125rem;
+}
+.label {
+  color: var(--color-text-muted);
+}
+.value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.track {
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--parchment);
+  overflow: hidden;
+}
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--wine), #8f4a52);
+  transition: width var(--dur-slow) var(--ease-paper);
+}

@@ -1,0 +1,60 @@
+.matrix th[scope='row'] {
+  min-width: 13rem;
+  white-space: normal;
+}
+.permHead {
+  font-size: 0.75rem;
+  text-align: center;
+  white-space: normal;
+  min-width: 5.5rem;
+}
+.cell {
+  text-align: center;
+  color: var(--color-text-muted);
+}
+.cell[data-has] {
+  color: var(--sage-ink);
+}
+.inviteForm {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 0.9rem;
+  align-items: end;
+}
+.fieldGroup {
+  display: grid;
+  gap: 0.35rem;
+}
+.fieldLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+.rowActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+.actionBtn {
+  font-size: 0.82rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: var(--radius-s);
+  border: 1px solid var(--color-border);
+  background: var(--white-paper);
+  color: var(--espresso);
+  cursor: pointer;
+}
+.actionBtn:hover:not(:disabled) {
+  background: #f5efe6;
+}
+.actionBtn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.dangerBtn {
+  border-color: color-mix(in srgb, var(--color-danger) 40%, var(--color-border));
+  color: var(--color-danger);
+}
+.dangerBtn:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--white-paper));
+}

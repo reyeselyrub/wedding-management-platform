@@ -1,0 +1,211 @@
+/* ──────────────────────────────────────────────────────────────
+   Homepage hero · the editorial stationery composition
+   Flat-lay photograph of the invitation suite + formal card,
+   on a soft paper-grey desk. Reuses the stationery utilities.
+   ────────────────────────────────────────────────────────────── */
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  /* top: room for the fixed navigation bar */
+  padding: calc(4rem + env(safe-area-inset-top) + clamp(1.5rem, 4vh, 2.5rem)) var(--gutter) clamp(2rem, 5vh, 3.5rem);
+  background-color: #e4e2d8;
+  background-image: radial-gradient(ellipse at 60% 30%, rgb(255 255 255 / 0.45), transparent 65%), var(--texture-paper);
+  overflow: clip;
+}
+.layout {
+  display: grid;
+  justify-items: center;
+  width: min(100%, 68rem);
+  animation: heroIn 1.4s var(--ease-paper) both 0.1s;
+}
+
+/* The flat-lay print */
+.flatlayWrap {
+  position: relative;
+  z-index: 1;
+  width: min(86%, 25rem);
+  justify-self: start;
+}
+.flatlay {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  transform: rotate(-6deg);
+}
+.flatlayImage {
+  position: relative;
+  aspect-ratio: 0.92;
+  overflow: hidden;
+  background: transparent;
+}
+.flatlayLace {
+  --lace-height: clamp(26px, 5vw, 36px);
+  position: absolute;
+  z-index: 0;
+  left: 28%;
+  right: -14%;
+  bottom: -2%;
+  transform: rotate(-16deg);
+  filter: drop-shadow(0 1px 1px rgb(40 30 26 / 0.35)) drop-shadow(0 4px 6px rgb(40 30 26 / 0.15));
+}
+.flatlayTape {
+  top: -0.9rem;
+  left: 46%;
+  --tape-tilt: 3deg;
+}
+
+/* The formal invitation card */
+.formal {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 31rem);
+  margin-top: -3.25rem;
+  justify-self: end;
+  filter: drop-shadow(0 2px 3px rgb(50 43 40 / 0.12)) drop-shadow(0 24px 34px rgb(50 43 40 / 0.22));
+}
+.formalPaper {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.75rem, 1.8vh, 1.1rem);
+  padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 6vw, 2.75rem) clamp(1.75rem, 5vw, 2.5rem);
+  text-align: center;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.6), transparent 60%),
+    var(--texture-paper),
+    var(--white-paper);
+}
+.formalPaper::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+  pointer-events: none;
+}
+.formalTulip {
+  position: absolute;
+  z-index: 3;
+  width: clamp(3.5rem, 10vw, 4.75rem);
+  left: -1.4rem;
+  top: -2.6rem;
+  rotate: -24deg;
+  pointer-events: none;
+}
+.names {
+  display: grid;
+  justify-items: center;
+  font-size: clamp(3rem, 2.2rem + 3.4vw, 5rem);
+  font-weight: 400;
+  line-height: 0.95;
+  color: var(--espresso);
+  letter-spacing: 0.01em;
+}
+.amp {
+  font-family: var(--font-script);
+  font-size: 0.6em;
+  line-height: 1;
+  color: var(--wine);
+  margin: 0.08em 0 0.06em;
+}
+.host {
+  max-width: 26ch;
+  font-size: var(--step-1);
+  line-height: 1.45;
+  color: var(--espresso-soft);
+}
+.when {
+  display: grid;
+  gap: 0.3rem;
+  padding-block: 0.7rem;
+  border-block: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
+  width: min(100%, 26rem);
+}
+.date {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-weight: 500;
+  color: var(--wine);
+}
+.time {
+  font-family: var(--font-ui);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: var(--espresso-soft);
+}
+/* The wax seal: the photographed PNG at its own proportions, now large
+   enough to read as the card's centrepiece (was 96px). */
+.seal {
+  margin-top: 0.15rem;
+  transform: rotate(-6deg);
+}
+.sealImage {
+  width: clamp(7.5rem, 5.5rem + 6vw, 10.5rem) !important;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* Tablet: the print and the card side by side, slightly overlapping */
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .flatlayWrap {
+    width: min(70%, 26rem);
+    justify-self: center;
+    translate: -18% 0;
+  }
+  .formal {
+    width: min(80%, 30rem);
+    justify-self: center;
+    translate: 14% 0;
+  }
+}
+
+/* Desktop: two columns, as in the stationery flat-lay */
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1fr);
+    align-items: center;
+  }
+  .flatlayWrap {
+    width: min(106%, 100% + 2rem);
+    justify-self: end;
+  }
+  .flatlay {
+    transform: rotate(-7deg);
+  }
+  .formal {
+    width: 100%;
+    max-width: 31rem;
+    margin: 0 0 0 -1rem;
+    justify-self: start;
+  }
+}
+/* Short desktop screens: keep the whole card in view */
+@media (min-width: 60rem) and (max-height: 820px) {
+  .names {
+    font-size: clamp(2.8rem, 1.8rem + 2.6vw, 4.2rem);
+  }
+  .formalPaper {
+    padding-block: 2rem 1.75rem;
+  }
+  .sealImage {
+    width: clamp(7rem, 4.5rem + 5vw, 9rem) !important;
+  }
+}
+
+/* Small desktops (60–75rem): a little more air at the left edge, so the
+   rotated print never touches the side of the screen. */
+@media (min-width: 60rem) and (max-width: 74.99rem) {
+  .layout {
+    width: min(100% - 2rem, 62rem);
+  }
+  .flatlayWrap {
+    width: 96%;
+  }
+}

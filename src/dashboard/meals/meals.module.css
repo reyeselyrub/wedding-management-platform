@@ -1,0 +1,149 @@
+/* Menu-option manager (dashboard → Meals). Uses the dashboard palette and type. */
+.options {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  padding: 0.8rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.option:last-child {
+  border-bottom: 0;
+}
+.option[data-inactive] .optionName,
+.option[data-inactive] .optionDesc {
+  color: var(--espresso-soft);
+}
+.order {
+  display: grid;
+  gap: 2px;
+}
+.order button {
+  color: var(--espresso);
+  width: 28px;
+  height: 24px;
+}
+.optionText {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+.optionName {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.5rem;
+  font-weight: 600;
+  color: var(--espresso);
+}
+.optionDesc {
+  font-size: 0.82rem;
+  color: var(--espresso-soft);
+  overflow-wrap: anywhere;
+}
+.optionMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.75rem;
+  font-size: 0.75rem;
+  color: var(--espresso-soft);
+}
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: var(--parchment);
+  color: var(--espresso-soft);
+}
+.tagMuted {
+  composes: tag;
+  background: #f1ece6;
+  border: 1px dashed color-mix(in srgb, var(--espresso-soft) 45%, transparent);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.15rem;
+}
+@media (max-width: 40rem) {
+  .option {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .actions {
+    grid-column: 2;
+    justify-content: flex-start;
+    margin-left: -0.4rem;
+  }
+}
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cardHeaderWrap {
+  flex-wrap: wrap;
+  align-items: center;
+}
+.hint {
+  margin: -0.4rem 0 0.9rem;
+  font-size: 0.82rem;
+  color: var(--espresso-soft);
+  max-width: 70ch;
+}
+
+/* Guest-view preview: the RSVP select as guests see it, on stationery paper. */
+.preview {
+  display: grid;
+  gap: 1.25rem;
+}
+.previewPaper {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: var(--radius-m);
+  background: var(--texture-paper), var(--white-paper);
+  border: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.previewTitle {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+.previewList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+.previewList li {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: rgb(255 255 255 / 0.55);
+}
+.previewList strong {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+}
+.previewList span {
+  font-size: 0.82rem;
+  color: var(--espresso-soft);
+}
+.dupList {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}

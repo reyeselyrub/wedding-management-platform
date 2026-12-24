@@ -1,0 +1,82 @@
+.section {
+  position: relative;
+  padding: var(--space-section) var(--gutter);
+  background: var(--parchment);
+  background-image: var(--texture-paper);
+  overflow: hidden;
+}
+.grid {
+  display: grid;
+  gap: 1.5rem;
+  width: min(100%, var(--content));
+  margin-inline: auto;
+}
+@media (min-width: 52rem) {
+  .grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.panel {
+  display: grid;
+  align-content: start;
+  gap: 0.9rem;
+  padding: clamp(1.75rem, 5vw, 2.75rem);
+  background: var(--white-paper);
+  box-shadow: var(--shadow-soft);
+}
+.title {
+  font-size: var(--step-3);
+  font-weight: 400;
+}
+.date {
+  font-family: var(--font-script);
+  font-size: 1.7rem;
+  color: var(--wine);
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.error {
+  display: flex;
+  gap: 0.5rem;
+  color: var(--color-danger);
+}
+.contact {
+  display: grid;
+  gap: 0.35rem;
+}
+.name {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+}
+.role {
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+  margin-bottom: 0.5rem;
+}
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  width: fit-content;
+}
+.availability {
+  font-size: 0.9rem;
+  color: var(--espresso-soft);
+}
+.cypress {
+  position: absolute;
+  right: -1.5rem;
+  bottom: 0;
+  width: 9rem;
+  height: 14rem;
+  color: var(--sage);
+  opacity: 0.35;
+  pointer-events: none;
+}

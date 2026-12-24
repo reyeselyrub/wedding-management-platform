@@ -1,0 +1,217 @@
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+  padding-bottom: 5.5rem;
+}
+@media (min-width: 60rem) {
+  .layout {
+    grid-template-columns: 14rem 1fr;
+  }
+}
+.nav {
+  min-width: 0;
+}
+.navSelect {
+  width: 100%;
+}
+.navList {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 60rem) {
+  .nav {
+    position: sticky;
+    top: 5rem;
+  }
+  .navSelect {
+    display: none;
+  }
+  .navList {
+    display: grid;
+    gap: 0.15rem;
+  }
+}
+.navButton {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: none;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.navButton:hover {
+  background: var(--ivory-deep);
+}
+.navButton[aria-current] {
+  background: color-mix(in srgb, var(--rose) 22%, transparent);
+  color: var(--wine-ink);
+  font-weight: 600;
+}
+.navError {
+  color: var(--color-danger);
+  display: inline-flex;
+}
+.panel {
+  display: grid;
+  gap: 1.25rem;
+  min-width: 0;
+}
+.stack {
+  display: grid;
+  gap: 1.5rem;
+}
+.group {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  padding: 1rem 1.1rem 1.2rem;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+.group legend {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  padding: 0 0.35rem;
+}
+.list {
+  display: grid;
+  gap: 0.75rem;
+}
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+.item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background: var(--white-paper);
+}
+.itemHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.3rem 0.4rem 0.3rem 0.5rem;
+}
+.itemToggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1;
+  min-width: 0;
+  padding: 0.45rem 0.25rem;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+}
+.itemToggle svg {
+  flex: none;
+  transition: transform var(--dur-quick);
+  transform: rotate(-90deg);
+}
+.itemToggle[aria-expanded='true'] svg {
+  transform: none;
+}
+.itemTitle {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding-left: 0.25rem;
+}
+.itemBody {
+  padding: 0.25rem 1rem 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+.list[data-compact] .itemBody {
+  border-top: 0;
+  padding-top: 0.25rem;
+}
+.colorField input {
+  min-height: 2.75rem;
+  padding: 0.2rem;
+  cursor: pointer;
+}
+.errorList {
+  margin: 0.35rem 0 0;
+  padding-left: 1.1rem;
+}
+.saveBar {
+  position: sticky;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: -4.5rem;
+  padding: 0.75rem 1rem;
+  background: color-mix(in srgb, var(--white-paper) 94%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-lift);
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+}
+.saveBar[data-dirty] p {
+  color: var(--wine);
+  font-weight: 600;
+}
+.saveActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+@media (max-width: 48rem) {
+  .saveBar {
+    padding: 0.5rem 0.6rem 0.5rem 3.4rem; /* clears the demo toggle in the corner */
+    gap: 0.35rem 0.5rem;
+    font-size: 0.78rem;
+  }
+  .saveBar p {
+    width: 100%;
+    text-align: right;
+  }
+  .saveActions {
+    margin-left: auto;
+    gap: 0.35rem;
+    flex-wrap: nowrap;
+  }
+  .long {
+    display: none;
+  }
+}
+@media (max-width: 22.5rem) {
+  .saveBar {
+    padding-left: 3.1rem;
+  }
+  .saveActions svg {
+    display: none;
+  }
+}

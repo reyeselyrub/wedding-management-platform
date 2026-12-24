@@ -1,0 +1,108 @@
+.layout {
+  display: grid;
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .layout {
+    grid-template-columns: minmax(17rem, 21rem) 1fr;
+  }
+  .unassigned {
+    position: sticky;
+    top: 5rem;
+    max-height: calc(100dvh - 6.5rem);
+    overflow: auto;
+  }
+}
+.unassigned {
+  display: grid;
+  gap: 0.85rem;
+}
+.tables {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+}
+.table {
+  display: grid;
+  gap: 0.75rem;
+  align-content: start;
+}
+.table[data-over] {
+  border-color: var(--color-danger);
+  box-shadow: inset 0 0 0 1px var(--color-danger);
+}
+.tableHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+.capacity {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  margin-top: 0.2rem;
+}
+.table[data-over] .capacity strong {
+  color: var(--color-danger);
+}
+.meter {
+  height: 5px;
+  border-radius: 3px;
+  background: var(--parchment);
+  overflow: hidden;
+}
+.meter span {
+  display: block;
+  height: 100%;
+  background: var(--sage);
+  border-radius: inherit;
+}
+.table[data-over] .meter span {
+  background: var(--color-danger);
+}
+.guestList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+}
+.guest {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.875rem;
+}
+.guest > span {
+  min-width: 0;
+}
+.guestSelect {
+  flex: none;
+  max-width: 9.5rem;
+  font-size: 0.8rem;
+}
+.cateringStrip {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  padding: 0.45rem 0.6rem;
+  border-radius: 6px;
+  background: var(--parchment);
+}
+.cateringTag {
+  white-space: nowrap;
+}
+.cateringWarn {
+  color: var(--wine);
+  font-weight: 500;
+}
+.cateringNote {
+  font-size: 0.76rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}

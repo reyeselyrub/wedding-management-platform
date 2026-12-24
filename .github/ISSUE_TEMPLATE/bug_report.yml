@@ -1,0 +1,52 @@
+name: Bug Report
+description: Report a reproducible bug in the standalone portfolio demo or local full-stack backend.
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue!
+        **Security notice:** Do **not** open public issues for suspected security vulnerabilities. See `SECURITY.md` for private reporting instructions.
+        Never paste real personal data, API keys, `.dev.vars`, or session cookies.
+
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Application mode
+      options:
+        - Standalone portfolio demo (`npm run dev`)
+        - Local real-backend (`npm run dev:full`)
+        - Production / demo build (`npm run build` / `npm run build:demo`)
+        - Database / pgTAP / CI scripts
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Clear description of what happened vs. what you expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Run `npm run dev`
+        2. Open `/...`
+        3. Click ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS:
+        - Node / npm version:
+        - Browser & viewport (e.g., Chrome 1440×900 or Mobile 390×844):
+        - Console / server error (sanitized):

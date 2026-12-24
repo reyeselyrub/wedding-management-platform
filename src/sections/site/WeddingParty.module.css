@@ -1,0 +1,97 @@
+.section {
+  padding: var(--space-section) 0;
+  background:
+    radial-gradient(ellipse at 90% 10%, color-mix(in srgb, var(--sage) 14%, transparent), transparent 50%),
+    var(--color-bg);
+}
+.group + .group {
+  margin-top: clamp(2.5rem, 6vw, 4rem);
+}
+.groupTitle {
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+  color: var(--gold-ink);
+  margin-bottom: 1.5rem;
+}
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(1.25rem, 4vw, 2.5rem);
+}
+.member {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.3rem;
+  width: clamp(8.5rem, 28vw, 11rem);
+  text-align: center;
+}
+.member[data-featured] {
+  width: clamp(10rem, 36vw, 14rem);
+}
+.frame {
+  width: 100%;
+  padding: 6px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
+  margin-bottom: 0.6rem;
+}
+/* A card naming two people (our parents): two matching ovals side by side,
+   close but never touching (Update 2), so the couple reads as one unit. Each
+   oval is about the size of a single portrait, and the frames line up
+   exactly, so no frame is ever taller than its photograph. */
+.member[data-pair] {
+  --pair-gap: clamp(0.4rem, 1.2vw, 0.7rem);
+  width: clamp(14.5rem, 62vw, 21.5rem);
+}
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: start;
+  gap: var(--pair-gap);
+  width: 100%;
+  margin-bottom: 0.6rem;
+}
+.pair .frame {
+  width: 100%;
+  margin-bottom: 0;
+}
+.pair .portrait {
+  display: block;
+  overflow: hidden;
+}
+.pair .portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (min-width: 48rem) {
+  .members[data-group='parents'] {
+    column-gap: clamp(2.5rem, 6vw, 4.5rem);
+  }
+}
+.portrait {
+  border-radius: 50%;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 0;
+}
+.role {
+  font-family: var(--font-script);
+  font-size: 1.3rem;
+  color: var(--wine);
+  line-height: 1.1;
+}
+.name {
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+.desc {
+  font-size: 0.92rem;
+  color: var(--espresso-soft);
+  line-height: 1.45;
+}

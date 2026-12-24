@@ -1,0 +1,105 @@
+/* ──────────────────────────────────────────────────────────────
+   DESIGN TOKENS — Alexander & Isabelle
+   Colour, type, spacing, motion. Components reference these only.
+   ────────────────────────────────────────────────────────────── */
+:root {
+  /* Palette (brief values, lightly refined) */
+  --ivory: #f6f0e7;
+  --ivory-deep: #f1e9dc;
+  --parchment: #e9dfd1;
+  --parchment-deep: #ddd0bd;
+  --rose: #cfa9a5;
+  --rose-soft: #e6cfca;
+  --wine: #6f3138;
+  --wine-deep: #4f1f25;
+  --wine-ink: #5a262c;
+  --wine-velvet: #3d171b; /* deep backdrop for stationery spreads */
+  --plum: #57303e; /* record-sleeve wallpaper */
+  --plum-deep: #4a2735;
+  --linen: #e4e2d8; /* letter & lace backdrop */
+  --sage: #8d987b;
+  --sage-ink: #56603f; /* AA on ivory for text */
+  --espresso: #322b28;
+  --espresso-soft: #5b504b; /* AA body-secondary on ivory (≈7:1) */
+  --gold: #b79a67;
+  --gold-ink: #73592d; /* WCAG AA >= 4.6:1 on both ivory and parchment surfaces */
+  --white-paper: #fbf8f2;
+
+  /* Semantic */
+  --color-bg: var(--ivory);
+  --color-surface: var(--white-paper);
+  --color-surface-alt: var(--parchment);
+  --color-text: var(--espresso);
+  --color-text-muted: var(--espresso-soft);
+  --color-accent: var(--wine);
+  --color-accent-contrast: var(--ivory);
+  --color-border: color-mix(in srgb, var(--espresso) 16%, transparent);
+  --color-border-strong: color-mix(in srgb, var(--espresso) 32%, transparent);
+  --color-focus: #2f5d8a;
+  --color-success: #3f6b47;
+  --color-warning: #8a5a12;
+  --color-danger: #9b2c2c;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond Variable', 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'EB Garamond Variable', 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-script: 'Pinyon Script', 'Snell Roundhand', cursive;
+  --font-ui: 'Manrope Variable', Manrope, system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid type scale (min @320px → max @1440px) */
+  --step--1: clamp(0.9rem, 0.87rem + 0.15vw, 0.98rem);
+  --step-0: clamp(1.0625rem, 1.02rem + 0.2vw, 1.1875rem);
+  --step-1: clamp(1.25rem, 1.17rem + 0.4vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.36rem + 0.7vw, 2rem);
+  --step-3: clamp(1.9rem, 1.65rem + 1.25vw, 2.85rem);
+  --step-4: clamp(2.4rem, 1.95rem + 2.3vw, 4.2rem);
+  --step-5: clamp(2.9rem, 2.1rem + 4vw, 6.4rem);
+  --tracking-caps: 0.22em;
+
+  /* Spacing */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: 3rem;
+  --space-2xl: clamp(3.5rem, 2.5rem + 5vw, 6.5rem);
+  --space-section: clamp(5rem, 3.5rem + 7vw, 10rem);
+
+  --content-narrow: 38rem;
+  --content: 64rem;
+  --content-wide: 80rem;
+  --gutter: clamp(1.25rem, 0.8rem + 2.2vw, 3rem);
+
+  /* Surfaces */
+  --radius-s: 4px;
+  --radius-m: 8px;
+  --radius-l: 14px;
+  --shadow-paper: 0 1px 1px rgb(50 43 40 / 0.04), 0 6px 14px -6px rgb(50 43 40 / 0.18), 0 22px 44px -24px rgb(50 43 40 / 0.28);
+  --shadow-lift: 0 2px 4px rgb(50 43 40 / 0.06), 0 18px 40px -18px rgb(50 43 40 / 0.35);
+  --shadow-soft: 0 1px 2px rgb(50 43 40 / 0.06), 0 8px 24px -16px rgb(50 43 40 / 0.25);
+
+  /* Motion — every movement should feel like paper: slow, eased, short distances */
+  --ease-paper: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-settle: cubic-bezier(0.34, 1.2, 0.64, 1);
+  --dur-quick: 180ms;
+  --dur-base: 420ms;
+  --dur-slow: 900ms;
+  --dur-cinematic: 1400ms;
+  --reveal-distance: 18px;
+
+  /* Textures (inline SVG noise, ~1 KB, no network request) */
+  --texture-paper: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .16 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+
+  color-scheme: light;
+}
+
+/* Reduced motion: set by useMotionPreference from the OS setting OR the demo toggle. */
+:root[data-motion='reduced'] {
+  --dur-quick: 0ms;
+  --dur-base: 0ms;
+  --dur-slow: 0ms;
+  --dur-cinematic: 0ms;
+  --reveal-distance: 0px;
+}

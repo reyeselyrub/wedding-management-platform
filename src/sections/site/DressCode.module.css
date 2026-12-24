@@ -1,0 +1,150 @@
+.section {
+  padding: var(--space-section) 0;
+  background:
+    linear-gradient(180deg, transparent, color-mix(in srgb, var(--rose-soft) 22%, transparent)),
+    var(--color-bg);
+}
+/* Update 2: the three inspiration cards always form one row from tablet up.
+   Wide screens: text | three cards. Below that, the text sits above the row. */
+.wide {
+  width: min(100% - 2 * var(--gutter), 72rem);
+}
+.grid {
+  display: grid;
+  gap: clamp(2rem, 5vw, 3.5rem);
+}
+@media (min-width: 48rem) and (max-width: 74.99rem) {
+  .details {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: clamp(2rem, 5vw, 3.5rem);
+  }
+}
+@media (min-width: 75rem) {
+  .grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+    align-items: start;
+  }
+}
+.details {
+  display: grid;
+  gap: 2rem;
+}
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.8rem;
+}
+.list li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+}
+.list svg {
+  margin-top: 0.3rem;
+  color: var(--sage-ink);
+}
+.subhead {
+  font-size: var(--step-2);
+  margin-bottom: 1rem;
+}
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 0.6rem;
+  margin-bottom: 1.25rem;
+}
+.swatch {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  width: 4rem;
+}
+.chip {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 50%;
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.4),
+    0 0 0 1px var(--color-border-strong);
+}
+.swatchName {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.2;
+}
+.disclaimer {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  padding: 1rem 1.1rem;
+  background: var(--white-paper);
+  border: 1px solid var(--color-border);
+  font-size: var(--step--1);
+}
+.disclaimer svg {
+  margin-top: 0.2rem;
+  color: var(--wine);
+}
+.inspiration {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.inspoCard {
+  display: flex;
+  flex-direction: column;
+  background: var(--white-paper);
+  padding: 0.6rem 0.6rem 1rem;
+  box-shadow: var(--shadow-soft);
+}
+.inspoPlaceholder {
+  aspect-ratio: 4 / 5;
+  min-height: 0;
+}
+.inspoText {
+  padding: 0.75rem 0.25rem 0;
+}
+.inspoText h3 {
+  font-size: 1.3rem;
+}
+.inspoText p {
+  font-size: 0.95rem;
+  color: var(--espresso-soft);
+}
+
+/* Phones: two cards side by side, the third centred beneath at the same width. */
+@media (max-width: 39.99rem) {
+  .inspoCard:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 0.5rem);
+  }
+}
+@media (min-width: 40rem) {
+  .inspiration {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(1rem, 2vw, 1.25rem);
+  }
+}
+
+/* Phones: all five palette swatches on one line. */
+@media (max-width: 29.99rem) {
+  .swatches {
+    gap: 0.75rem 0.4rem;
+  }
+  .swatch {
+    width: 3.7rem;
+  }
+  .chip {
+    width: 2.9rem;
+    height: 2.9rem;
+  }
+}

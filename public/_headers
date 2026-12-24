@@ -1,0 +1,24 @@
+# Static hosting security & privacy-safe caching headers template (Cloudflare Pages / edge static host).
+# Preserves self-hosted fonts, local AVIF/WebP/MP4/MP3 media, inline SVG ornaments,
+# inline styles for editorial CSS animations, and sandboxed email preview iframes
+# without permitting `unsafe-eval`, arbitrary third-party scripts, or framing.
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: no-referrer
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Robots-Tag: noindex, nofollow, noarchive
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Cache-Control: no-cache
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+
+# Content-hashed build assets (JS, CSS, self-hosted WOFF2 fonts, SVG artwork) are public & immutable.
+# Private wedding data, guest PII, invitations, and API responses are NEVER served under /assets/ or /media/.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Static editorial photography, envelope media, and procedural music assets.
+/media/*
+  Cache-Control: public, max-age=604800

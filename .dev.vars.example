@@ -1,0 +1,60 @@
+# =============================================================================
+# Local Cloudflare Worker Development Secrets Template (.dev.vars.example)
+# =============================================================================
+# Copy this file to `.dev.vars` (gitignored), OR run:
+#   npm run auth:setup-local
+# which generates fresh local-only cryptographic keys and populates `.dev.vars`
+# and `.env.development.local` without printing any secret material to stdout.
+#
+# NEVER commit `.dev.vars` or real production secrets.
+#
+# Security rules:
+#   - In APP_ENV=local or APP_ENV=development, SUPABASE_URL MUST point to a
+#     loopback address (127.0.0.1 / localhost / [::1]). Hosted Supabase URLs
+#     are rejected by server config validation.
+#   - SESSION_ENCRYPTION_KEYS holds versioned 256-bit (32-byte) AES-256-GCM
+#     base64 keys (`1:<base64>,2:<base64>`) strictly separate from future
+#     Phase 4 invitation-token encryption keys.
+#   - BFF_SESSION_DB_KEY is a narrowly scoped JWT for PostgreSQL role
+#     `bff_session_manager` (EXECUTE ONLY on `bff_session_*` RPCs, zero access
+#     to wedding business tables).
+# =============================================================================
+
+APP_ENV=local
+SUPABASE_URL=http://127.0.0.1:54321
+SUPABASE_ANON_KEY=REPLACE_WITH_LOCAL_SUPABASE_ANON_KEY
+BFF_SESSION_DB_KEY=REPLACE_WITH_LOCAL_BFF_SESSION_MANAGER_JWT
+GUEST_ACCESS_DB_KEY=REPLACE_WITH_LOCAL_GUEST_ACCESS_MANAGER_JWT
+EMAIL_DISPATCH_DB_KEY=REPLACE_WITH_LOCAL_EMAIL_DISPATCH_MANAGER_JWT
+EMAIL_PROVIDER=local_mailpit
+EMAIL_FROM_ADDRESS=no-reply@local.wedding-studio.test
+EMAIL_FROM_NAME=Wedding Studio
+EMAIL_REPLY_TO_POLICY=wedding_contact
+EMAIL_DISPATCH_BATCH_SIZE=10
+EMAIL_DISPATCH_MAX_ATTEMPTS=5
+EMAIL_DISPATCH_LEASE_SECONDS=60
+MAILPIT_SMTP_HOST=127.0.0.1
+MAILPIT_SMTP_PORT=54325
+# Future Phase 7B Production Only (NEVER set RESEND_API_KEY in local/development):
+# EMAIL_PROVIDER=resend
+# RESEND_API_KEY=re_REPLACE_IN_PRODUCTION_ONLY
+# RESEND_WEBHOOK_SECRET=whsec_REPLACE_IN_PRODUCTION_ONLY
+SESSION_ENCRYPTION_KEYS=1:REPLACE_WITH_BASE64_32_BYTE_AES256_SESSION_KEY
+SESSION_ENCRYPTION_CURRENT_KEY_VERSION=1
+INVITATION_ENCRYPTION_KEYS=1:REPLACE_WITH_SEPARATE_BASE64_32_BYTE_AES256_INVITATION_KEY
+INVITATION_ENCRYPTION_CURRENT_KEY_VERSION=1
+PUBLIC_APP_ORIGIN=http://127.0.0.1:5173
+INVITATION_DEFAULT_VALIDITY_DAYS=180
+GUEST_SESSION_TTL_SECONDS=604800
+CSRF_SIGNING_SECRET=REPLACE_WITH_RANDOM_256_BIT_CSRF_SIGNING_SECRET
+SESSION_IDLE_TIMEOUT_SECONDS=1800
+SESSION_ABSOLUTE_LIFETIME_SECONDS=43200
+SESSION_REFRESH_LEASE_SECONDS=15
+SESSION_MAX_ACTIVE_PER_USER=10
+TRUSTED_ORIGINS=http://127.0.0.1:5173,http://localhost:5173
+MAX_BODY_BYTES=131072
+RATE_LIMIT_MAX_REQUESTS=60
+RATE_LIMIT_WINDOW_MS=60000
+LOGIN_RATE_LIMIT_MAX_ATTEMPTS=10
+LOGIN_RATE_LIMIT_WINDOW_MS=900000
+LOG_LEVEL=info

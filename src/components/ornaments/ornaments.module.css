@@ -1,0 +1,74 @@
+.divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  color: var(--gold);
+  margin-inline: auto;
+  max-width: 22rem;
+}
+.divider[data-tone='wine'] {
+  color: var(--wine);
+}
+.divider[data-tone='sage'] {
+  color: var(--sage);
+}
+.tulipDivider {
+  width: clamp(12.5rem, 42vw, 20rem);
+}
+.rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor 40%, currentColor 60%, transparent);
+  opacity: 0.6;
+}
+
+/* Perforated stamp: radial-gradient mask punches the perforations. */
+.stamp {
+  --perf: 5px;
+  display: inline-block;
+  padding: 7px;
+  background: var(--white-paper);
+  transform: rotate(var(--tilt, -3deg));
+  filter: drop-shadow(0 2px 3px rgb(50 43 40 / 0.18));
+  -webkit-mask:
+    radial-gradient(circle at center, transparent 2.6px, #000 3px) calc(var(--perf) * -0.5) calc(var(--perf) * -0.5) / var(--perf) var(--perf),
+    linear-gradient(#000 0 0) content-box;
+  -webkit-mask-composite: source-over;
+  mask:
+    radial-gradient(circle at center, #0000 2.6px, #000 3px) round calc(var(--perf) * -0.5) calc(var(--perf) * -0.5) / var(--perf) var(--perf),
+    linear-gradient(#000 0 0) content-box;
+}
+.stampInner {
+  display: grid;
+  place-items: center;
+  gap: 0.15rem;
+  min-width: 4.6rem;
+  padding: 0.55rem 0.7rem 0.5rem;
+  border: 1px solid currentColor;
+  color: var(--wine);
+  background:
+    repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, currentColor 7%, transparent) 6px 7px),
+    var(--ivory);
+  text-align: center;
+}
+.stamp[data-tone='sage'] .stampInner {
+  color: var(--sage-ink);
+}
+.stamp[data-tone='rose'] .stampInner {
+  color: #8c5257;
+}
+.stampValue {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-style: italic;
+  line-height: 1;
+}
+.stampLabel {
+  font-family: var(--font-ui);
+  font-size: 0.58rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}

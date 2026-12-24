@@ -1,0 +1,176 @@
+.section {
+  position: relative;
+  padding: var(--space-section) 0;
+  background: var(--parchment);
+  background-image: var(--texture-paper);
+}
+.subhead {
+  font-size: var(--step-3);
+  font-weight: 400;
+  margin: 0 0 1.25rem;
+}
+.subhead:not(:first-of-type) {
+  margin-top: clamp(3rem, 7vw, 4.5rem);
+}
+.hotels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.25rem;
+}
+.hotel {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.8rem;
+  padding: 1.75rem 1.5rem 1.5rem;
+  background: var(--white-paper);
+  box-shadow: var(--shadow-soft);
+  border-top: 3px solid var(--sage);
+}
+.hotel[data-featured] {
+  border-top-color: var(--wine);
+}
+.ribbonTag {
+  position: absolute;
+  top: -0.8rem;
+  right: 1rem;
+  padding: 0.25rem 0.75rem;
+  background: var(--wine);
+  color: var(--ivory);
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hotelName {
+  font-size: var(--step-2);
+  font-weight: 500;
+}
+.hotelDesc {
+  color: var(--espresso-soft);
+  font-size: var(--step--1);
+}
+.facts {
+  display: grid;
+  margin: 0;
+  font-size: 0.95rem;
+}
+.facts div {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.45rem 0;
+  border-bottom: 1px dashed var(--color-border);
+}
+.facts dt {
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+  padding-top: 0.2rem;
+}
+.facts dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.code {
+  font-family: var(--font-ui);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 0.1rem 0.4rem;
+  background: var(--parchment);
+  border-radius: 3px;
+}
+.hotelAddress {
+  font-size: 0.9rem;
+  color: var(--espresso-soft);
+}
+.hotelActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin-top: 0.25rem;
+}
+.phone {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 44px;
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+.transport {
+  display: grid;
+  gap: 1.25rem;
+}
+@media (min-width: 60rem) {
+  .transport {
+    grid-template-columns: 1.1fr 1fr;
+    align-items: start;
+  }
+}
+.shuttles,
+.tip {
+  padding: 1.5rem;
+  background: var(--white-paper);
+  box-shadow: var(--shadow-soft);
+}
+.blockTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+.blockTitle svg {
+  color: var(--wine);
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+.table th,
+.table td {
+  padding: 0.75rem 0.5rem 0.75rem 0;
+  text-align: left;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: top;
+}
+.table thead th {
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+}
+.table tbody th {
+  font-weight: 500;
+}
+.table td {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.note {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--espresso-soft);
+  font-weight: 400;
+}
+.tips {
+  display: grid;
+  gap: 1rem;
+}
+.tip p {
+  color: var(--espresso-soft);
+  font-size: var(--step--1);
+}

@@ -1,0 +1,40 @@
+name: Feature Request
+description: Suggest an improvement to the wedding invitation experience, dashboard, or developer setup.
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or motivation
+      description: What user or developer need does this address?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe the expected behavior while preserving the existing editorial design and security boundaries.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Primary area
+      options:
+        - Public wedding invitation / RSVP
+        - Management dashboard (14 sections)
+        - Backend API (Cloudflare Worker)
+        - Database / RLS / migrations
+        - Portfolio demo experience
+        - Documentation / CI / DX
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered & trade-offs
+      placeholder: Any alternatives, accessibility considerations, or security implications?

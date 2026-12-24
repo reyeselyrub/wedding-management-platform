@@ -1,0 +1,112 @@
+/* Scroll reveals (driven by <Reveal>). Every variant has a physical metaphor. */
+.reveal {
+  transition:
+    opacity var(--dur-slow) var(--ease-paper),
+    transform var(--dur-slow) var(--ease-paper),
+    clip-path var(--dur-cinematic) var(--ease-paper);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+/* Paper lifted onto the table: a short rise */
+.reveal[data-variant='rise']:not(.is-visible) {
+  opacity: 0;
+  transform: translate3d(0, var(--reveal-distance), 0);
+}
+
+/* A letter unfolding from its top crease */
+.reveal[data-variant='unfold'] {
+  transform-origin: top center;
+}
+.reveal[data-variant='unfold']:not(.is-visible) {
+  opacity: 0;
+  transform: perspective(1200px) rotateX(-14deg) translate3d(0, calc(var(--reveal-distance) * 0.6), 0);
+}
+
+/* A postage stamp being pressed into place */
+.reveal[data-variant='settle'] {
+  transition-timing-function: var(--ease-settle);
+}
+.reveal[data-variant='settle']:not(.is-visible) {
+  opacity: 0;
+  transform: rotate(-6deg) scale(1.06) translate3d(0, -6px, 0);
+}
+
+/* A photograph uncovered as the card above it slides away.
+   The clip is applied to children so the observed element keeps its area
+   (Chrome's IntersectionObserver honours the target's own clip-path).
+   The clip box reaches --uncover-bleed beyond the photograph on every side,
+   so its paper shadow and tilted corners are never cut off by a hard,
+   rectangular edge once it is uncovered. */
+.reveal[data-variant='uncover'] {
+  --uncover-bleed: 4rem;
+}
+.reveal[data-variant='uncover'] > * {
+  transition: clip-path var(--dur-cinematic) var(--ease-paper);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal[data-variant='uncover']:not(.is-visible) > * {
+  clip-path: inset(calc(-1 * var(--uncover-bleed)) calc(-1 * var(--uncover-bleed)) calc(100% + var(--uncover-bleed)) calc(-1 * var(--uncover-bleed)));
+}
+.reveal[data-variant='uncover'].is-visible > * {
+  clip-path: inset(calc(-1 * var(--uncover-bleed)));
+}
+
+/* Fade only */
+.reveal[data-variant='fade']:not(.is-visible) {
+  opacity: 0;
+}
+
+/* Botanical line art drawing in (SVG strokes with pathLength="1") */
+.draw-in path,
+.draw-in line,
+.draw-in circle,
+.draw-in ellipse {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s var(--ease-paper);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.is-visible .draw-in path,
+.is-visible .draw-in line,
+.is-visible .draw-in circle,
+.is-visible .draw-in ellipse,
+.draw-in.is-visible path,
+.draw-in.is-visible line,
+.draw-in.is-visible circle,
+.draw-in.is-visible ellipse {
+  stroke-dashoffset: 0;
+}
+
+/* Air moving through a ribbon / pressed flower — tiny, slow, never looping fast */
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(var(--sway-from, -1.2deg));
+  }
+  50% {
+    transform: rotate(var(--sway-to, 1.2deg));
+  }
+}
+
+/* Reduced motion: content is simply present. Same DOM, same functionality. */
+:root[data-motion='reduced'] .reveal > *,
+:root[data-motion='reduced'] .reveal {
+  opacity: 1 !important;
+  transform: none !important;
+  clip-path: none !important;
+  transition: none !important;
+}
+:root[data-motion='reduced'] .draw-in path,
+:root[data-motion='reduced'] .draw-in line,
+:root[data-motion='reduced'] .draw-in circle,
+:root[data-motion='reduced'] .draw-in ellipse {
+  stroke-dashoffset: 0 !important;
+  transition: none !important;
+}
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+  animation-duration: 0.001ms !important;
+  animation-iteration-count: 1 !important;
+  animation-delay: 0s !important;
+}

@@ -1,0 +1,41 @@
+.heading {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+.center {
+  justify-items: center;
+  text-align: center;
+}
+.start {
+  justify-items: start;
+}
+.title {
+  font-size: var(--step-4);
+  font-weight: 400;
+  color: var(--espresso);
+}
+.accent {
+  display: block;
+  font-family: var(--font-script);
+  font-size: 0.55em;
+  color: var(--wine);
+  margin-top: 0.15em;
+}
+.intro {
+  max-width: 44ch;
+  color: var(--color-text-muted);
+  font-size: var(--step-0);
+}
+.onDark .title {
+  color: var(--ivory);
+}
+.onDark .accent {
+  color: var(--rose-soft);
+}
+.onDark .intro {
+  color: color-mix(in srgb, var(--ivory) 82%, transparent);
+}
+.onDark :global(.eyebrow) {
+  color: var(--rose-soft);
+}

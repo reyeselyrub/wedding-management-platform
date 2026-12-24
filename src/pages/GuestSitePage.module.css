@@ -1,0 +1,28 @@
+.overlay {
+  position: relative;
+  z-index: 10;
+}
+.overlay[data-phase='letter'] {
+  animation: letterIn var(--dur-slow) var(--ease-paper);
+}
+/* While the letter dissolves, it is pinned exactly where the guest left it
+   (top is set inline to minus the scroll position), so the window can move
+   to the top of the site underneath without the letter moving. */
+.overlay[data-leaving] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  pointer-events: none;
+}
+@keyframes letterIn {
+  from {
+    opacity: 0;
+  }
+}
+/* Keeps the site (including its fixed header) underneath the dissolving
+   letter, without taking it out of the normal page flow. */
+.site[data-entering] {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}

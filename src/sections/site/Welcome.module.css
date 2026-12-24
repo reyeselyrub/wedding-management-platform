@@ -1,0 +1,152 @@
+/* A stationery spread on deep wine: venue sketch + personal note. */
+.section {
+  position: relative;
+  overflow-x: clip;
+  padding: clamp(4rem, 9vw, 7rem) var(--gutter) clamp(2.5rem, 6vw, 4rem);
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgb(255 255 255 / 0.05), transparent 70%),
+    var(--texture-paper),
+    var(--wine-velvet);
+}
+.spread {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: min(100%, var(--content-wide));
+  margin-inline: auto;
+}
+
+/* The sketch: a sheet of white drawing paper */
+.sketchWrap {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+}
+.sketch {
+  margin: 0;
+  padding: clamp(0.6rem, 1.6vw, 1rem) clamp(0.6rem, 1.6vw, 1rem) 0;
+  background: #fdfcf9;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.25),
+    0 24px 40px -20px rgb(0 0 0 / 0.6);
+  transform: rotate(-0.8deg);
+}
+.illustration {
+  background: transparent;
+}
+.illustration img {
+  mix-blend-mode: multiply;
+}
+.caption {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.4rem;
+  padding: 0.35rem 0.25rem 0.6rem;
+  font-family: var(--font-script);
+  font-size: clamp(1.05rem, 3.4vw, 1.35rem);
+  color: var(--wine);
+}
+.captionHeart {
+  width: 1.1rem;
+  color: var(--wine);
+  opacity: 0.8;
+}
+
+
+/* The personal note */
+.cardWrap {
+  position: relative;
+  z-index: 3;
+  width: min(94%, 30rem);
+  /* Stacked: the note just overlaps the sketch's lower edge, leaving its
+     handwritten caption readable. */
+  margin-top: -0.6rem;
+  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.2)) drop-shadow(0 26px 30px rgb(0 0 0 / 0.45));
+}
+.card {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  padding: clamp(2.25rem, 7vw, 3.25rem) clamp(1.4rem, 6vw, 2.75rem) clamp(2rem, 6vw, 2.75rem);
+  text-align: center;
+  background:
+    linear-gradient(180deg, rgb(255 255 255 / 0.5), transparent 40%),
+    var(--texture-paper),
+    var(--white-paper);
+  transform: rotate(1.2deg);
+}
+.flower {
+  position: absolute;
+  z-index: 4;
+  width: clamp(3.5rem, 11vw, 5rem);
+  /* Stacked layout: on the note's right corner, clear of the sketch caption. */
+  right: -0.5rem;
+  top: -2.9rem;
+  rotate: 20deg;
+  pointer-events: none;
+}
+@media (min-width: 60rem) {
+  /* Side by side: tucked on the left corner, where the note meets the sketch. */
+  .flower {
+    right: auto;
+    left: clamp(-1.5rem, -2.5vw, -0.75rem);
+    top: -2.75rem;
+    rotate: -22deg;
+  }
+}
+.greeting {
+  font-family: var(--font-script);
+  font-size: clamp(2.2rem, 8vw, 3.2rem);
+  font-weight: 400;
+  color: var(--wine);
+  line-height: 1.15;
+}
+.statement {
+  max-width: 32ch;
+  font-size: var(--step-1);
+  font-style: italic;
+  line-height: 1.5;
+}
+.seats {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  color: var(--espresso);
+  padding-block: 0.5rem;
+  border-block: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+.note {
+  max-width: 36ch;
+  color: var(--color-text-muted);
+  font-size: var(--step--1);
+}
+.status {
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  color: var(--color-text-muted);
+}
+.signoff {
+  font-family: var(--font-script);
+  font-size: 1.6rem;
+  color: var(--espresso-soft);
+}
+
+@media (min-width: 60rem) {
+  .spread {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 4.4fr);
+    align-items: center;
+    justify-items: stretch;
+  }
+  .sketchWrap {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .cardWrap {
+    grid-column: 2;
+    grid-row: 1;
+    width: auto;
+    margin: 2.5rem 0 0 -4.5rem;
+  }
+}

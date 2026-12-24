@@ -1,0 +1,42 @@
+.banner {
+  position: fixed;
+  top: 0.75rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  width: min(calc(100% - 1.5rem), 40rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.65rem 0.75rem 0.65rem 1rem;
+  border-radius: var(--radius-m);
+  background: var(--espresso);
+  color: var(--ivory);
+  box-shadow: var(--shadow-lift);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+}
+.actions {
+  display: flex;
+  gap: 0.4rem;
+}
+.primary,
+.secondary {
+  padding: 0.4rem 0.75rem;
+  border-radius: var(--radius-s);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.primary {
+  background: var(--ivory);
+  color: var(--espresso);
+}
+.secondary {
+  background: transparent;
+  color: var(--ivory);
+  border: 1px solid color-mix(in srgb, var(--ivory) 45%, transparent);
+}

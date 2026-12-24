@@ -1,0 +1,210 @@
+.stage {
+  position: relative;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto auto auto;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(0.75rem, 3vh, 2rem);
+  padding: max(1.25rem, env(safe-area-inset-top)) var(--gutter) max(1.5rem, env(safe-area-inset-bottom));
+  background-color: var(--backdrop);
+  background-image: radial-gradient(ellipse at 50% 30%, rgb(255 255 255 / 0.2), transparent 60%);
+  overflow-x: clip;
+  overflow-y: visible;
+  transition: opacity var(--dur-cinematic) var(--ease-paper);
+}
+.stage[data-stage='opened'] {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.top {
+  text-align: center;
+  transition: opacity var(--dur-slow) var(--ease-paper);
+}
+.names {
+  margin-top: 0.35rem;
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  font-style: italic;
+  color: var(--wine);
+}
+.stage[data-stage='playing'] .top {
+  opacity: 0.35;
+}
+.flourish {
+  width: clamp(8rem, 30vw, 11rem);
+  margin: 0.35rem auto 0;
+  color: color-mix(in srgb, var(--wine) 70%, transparent);
+}
+
+/* Stationery scattered on the desk around the envelope. Purely decorative,
+   kept clear of the video frame and only shown where there is room. */
+.desk {
+  display: none;
+}
+@media (min-width: 64rem) and (min-height: 40rem) {
+  .desk {
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-slow) var(--ease-paper);
+  }
+  .stage[data-stage='playing'] .desk {
+    opacity: 0.25;
+  }
+  /* The approved postal composition (stamp, postmark, cancellation) in the
+     top-right corner, and a tulip stem and bud low on the left. */
+  .deskPostal {
+    position: absolute;
+    width: clamp(13rem, 19vw, 20rem);
+    right: max(1.5rem, calc(50% - 42rem));
+    top: 9%;
+    animation: settleIn 900ms var(--ease-settle) 400ms both;
+  }
+  .deskStem {
+    position: absolute;
+    width: clamp(6.5rem, 9vw, 8.5rem);
+    left: max(1.5rem, calc(50% - 40rem));
+    bottom: 5%;
+    rotate: -6deg;
+  }
+  .deskBud {
+    position: absolute;
+    width: clamp(3rem, 4vw, 3.75rem);
+    left: max(9rem, calc(50% - 31rem));
+    bottom: 9%;
+    rotate: 14deg;
+  }
+}
+@keyframes settleIn {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1.1);
+  }
+}
+
+/* The frame keeps the video's aspect ratio and is sized to never crop:
+   bounded by viewport width AND by available height. */
+.frame {
+  position: relative;
+  width: min(100%, 46rem, calc((100dvh - 15rem) * 1.111));
+  min-width: min(100%, 18rem);
+  aspect-ratio: 1000 / 900;
+  /* Feather the edges into the backdrop so the video has no visible box. */
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 93%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 4.5%, #000 95.5%, transparent), linear-gradient(180deg, transparent, #000 9%, #000 93%, transparent);
+  mask-composite: intersect;
+}
+.poster,
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.video {
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 120ms linear;
+}
+.stage[data-stage='playing'] .video,
+.stage[data-stage='opened'] .video {
+  opacity: 1;
+}
+
+/* The couple's ivory wax seal, over the seal filmed in the video. Its box is
+   20.8% of the frame wide (keep in sync with SEAL_W in EnvelopeIntro.tsx) and
+   centred on the filmed seal; while the video plays, the component moves it
+   with the flap. The PNG keeps its own colour, texture and proportions. */
+.seal {
+  position: absolute;
+  left: 50%;
+  top: 60.1%;
+  width: 20.8%;
+  margin-left: -10.4%;
+  translate: 0 -50%;
+  transform-origin: 50% 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+.sealImage {
+  width: 100% !important;
+}
+.stage[data-stage='opened'] .seal {
+  opacity: 0;
+}
+
+.hit {
+  position: absolute;
+  inset: 12% 6%;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  border-radius: 12px;
+}
+.hit:disabled {
+  cursor: default;
+}
+
+.actions {
+  display: grid;
+  justify-items: center;
+  gap: 0.65rem;
+  min-height: 5rem;
+  align-content: start;
+  transform: translateY(-20px);
+}
+.hint {
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  color: var(--espresso-soft);
+  text-align: center;
+}
+.skip {
+  min-height: 44px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  background: none;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--espresso-soft);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+/* On mobile portrait and short landscape viewports, tighten the edge feather
+   so the lifted envelope flap, lace edges, and bottom border stay unclipped.
+   Desktop proportions and feathering remain unchanged. */
+@media (max-width: 47.99rem) {
+  .stage {
+    padding-inline: max(0.75rem, env(safe-area-inset-left), env(safe-area-inset-right));
+  }
+  .frame {
+    width: min(100%, 34rem);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(180deg, transparent, #000 1.5%, #000 98.5%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(180deg, transparent, #000 1.5%, #000 98.5%, transparent);
+  }
+}
+
+@media (max-height: 34rem) and (orientation: landscape) {
+  .top {
+    display: none;
+  }
+  .frame {
+    width: min(100%, calc((100dvh - 8rem) * 1.111));
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(180deg, transparent, #000 1.5%, #000 98.5%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent), linear-gradient(180deg, transparent, #000 1.5%, #000 98.5%, transparent);
+  }
+}
+
+

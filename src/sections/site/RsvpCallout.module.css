@@ -1,0 +1,41 @@
+.section {
+  padding: var(--space-section) var(--gutter);
+  background: var(--wine);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+    var(--texture-paper);
+  color: var(--ivory);
+}
+.card {
+  display: grid;
+  justify-items: center;
+  gap: 1rem;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  text-align: center;
+}
+.card :global(.eyebrow) {
+  color: var(--rose-soft);
+}
+.title {
+  font-size: var(--step-4);
+  font-weight: 400;
+}
+.body {
+  max-width: 40ch;
+  color: color-mix(in srgb, var(--ivory) 85%, transparent);
+}
+.cta {
+  --btn-bg: var(--ivory);
+  --btn-fg: var(--wine);
+  --btn-border: var(--ivory);
+  margin-top: 0.5rem;
+}
+.cta:hover {
+  --btn-bg: #fff;
+  --btn-border: #fff;
+}
+/* The couple's own ivory wax seal (same PNG as the envelope). */
+.seal {
+  margin-bottom: 0.25rem;
+}

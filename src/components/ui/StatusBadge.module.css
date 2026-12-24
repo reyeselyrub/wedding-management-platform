@@ -1,0 +1,31 @@
+.badge {
+  --tone: var(--espresso-soft);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem 0.2rem 0.45rem;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, transparent);
+  background: color-mix(in srgb, var(--tone) 10%, var(--white-paper));
+  color: color-mix(in srgb, var(--tone) 85%, black);
+  font-family: var(--font-ui);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.badge[data-tone='success'] {
+  --tone: var(--color-success);
+}
+.badge[data-tone='danger'] {
+  --tone: var(--color-danger);
+}
+.badge[data-tone='warning'] {
+  --tone: var(--color-warning);
+}
+.badge[data-tone='info'] {
+  --tone: #2f5d8a;
+}
+.badge[data-tone='accent'] {
+  --tone: var(--wine);
+}
