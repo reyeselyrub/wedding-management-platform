@@ -34,7 +34,7 @@ function readLocalSupabaseStatus(): LocalSupabaseStatus {
   const args =
     process.platform === 'win32'
       ? ['/d', '/s', '/c', 'npx supabase status --output json']
-      : ['supabase', 'status', '--output json'];
+      : ['supabase', 'status', '--output', 'json'];
 
   const stdout = execFileSync(command, args, {
     cwd: process.cwd(),
