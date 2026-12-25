@@ -5,11 +5,12 @@ A full-stack, multi-tenant luxury wedding invitation website and planning platfo
 The project pairs an editorial guest invitation experience (animated wax-sealed envelope, personalized household greeting, vinyl music player, countdown, interactive story timeline, and multi-step RSVP flow) with a **14-section wedding management dashboard** backed by a **Cloudflare Worker BFF**, **PostgreSQL Row-Level Security (RLS)**, **mandatory TOTP MFA**, **AES-256-GCM invitation credentials**, **atomic transactional RSVPs & seating**, **CSV/XLSX imports & exports**, and a **transactional email outbox**.
 
 > [!NOTE]
-> **Two Ways to Explore:**
-> 1. **Instant Standalone Portfolio Demo (`npm ci && npm run dev`):** Runs completely in the browser with fictional data, zero Docker, zero Supabase, zero API keys, and zero external accounts.
-> 2. **Optional Full-Stack Local Backend (`npm run dev:full`):** Runs the actual Cloudflare Worker (`workerd`), local Supabase PostgreSQL + GoTrue Auth + mandatory TOTP MFA, and local Mailpit SMTP email capture.
+> **Three Ways to Explore:**
+> 1. **Live Hosted Portfolio Demo:** **[https://wedding-management-platform.pages.dev/](https://wedding-management-platform.pages.dev/)** — free-tier static Cloudflare Pages deployment with fictional data, simulated auth/email, zero backend API, and zero credentials required.
+> 2. **Local Standalone Portfolio Demo (`npm ci && npm run dev`):** Runs completely in the browser with fictional data, zero Docker, zero Supabase, zero API keys, and zero external accounts.
+> 3. **Optional Full-Stack Local Backend (`npm run dev:full`):** Runs the actual Cloudflare Worker (`workerd`), local Supabase PostgreSQL + GoTrue Auth + mandatory TOTP MFA, and local Mailpit SMTP email capture.
 >
-> Live commercial deployment and hosted Resend email activation are intentionally deferred (**Phase 7B**); this repository is not deployed to production and does not contain real client data or credentials.
+> Live commercial deployment and hosted Resend email activation are intentionally deferred (**Phase 7B**); the hosted demo does **not** use production authentication, databases, or real email delivery, and this repository contains zero real client data or credentials.
 
 ---
 
@@ -195,7 +196,8 @@ npm run dev:full
 | [SECURITY_ARCHITECTURE.md](SECURITY_ARCHITECTURE.md) | Threat model, trust boundaries, cryptography, headers/CSP, and commercial deployment prerequisites |
 | [SECURITY_FINDINGS.md](SECURITY_FINDINGS.md) | Phase 9 security audit findings register, remediations, and open governance items |
 | [SECURITY_TEST_MATRIX.md](SECURITY_TEST_MATRIX.md) | OWASP ASVS 5.0 / Top 10 / API Top 10 coverage matrix, API surface inventory, RBAC & privacy inventory |
-| [FINAL_PUBLICATION_READINESS.md](FINAL_PUBLICATION_READINESS.md) | Phase 11B 40-section final publication readiness report, verification scorecard & owner gate |
+| [FINAL_PUBLICATION_REPORT.md](FINAL_PUBLICATION_REPORT.md) | Final publication report: public GitHub repo, live demo URL, security settings, CI & verification |
+| [FINAL_PUBLICATION_READINESS.md](FINAL_PUBLICATION_READINESS.md) | Phase 11B 40-section pre-publication readiness report, verification scorecard & owner gate |
 | [ASSET_LICENSES.md](ASSET_LICENSES.md) | Owner-confirmed AI-generated image provenance, asset families, metadata scan & non-image review |
 | [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) | Complete third-party dependency license inventory (545 packages) and OFL-1.1 font notices |
 | [GITHUB_PUBLICATION_GUIDE.md](GITHUB_PUBLICATION_GUIDE.md) | Repository metadata, All Rights Reserved notice, private-first GitHub plan & demo hosting evaluation |
@@ -215,4 +217,4 @@ npm run dev:full
 - **Third-Party Components:** Software dependencies and self-hosted `SIL OFL-1.1` fonts retain their respective open-source licenses; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **AI-Generated Visual Assets & Non-Image Media:** Wedding photographs, AI-generated images (`28` source masters → `207` responsive derivatives), and the envelope-opening video (`envelope-opening.mp4` + `4` stills) were generated specifically for this project using **Google Flow**; editorial SVG illustrations (`src/assets/approved/*.svg`) and `public/favicon.svg` were generated using **Anthropic Claude** (subject to applicable provider terms and law; exclusive copyright is not claimed where not established). Procedural demo waltz audio (`demo-music-box-waltz.mp3`) and inline SVG ornaments (`src/components/ornaments/`) are original in-repo creations. See [ASSET_LICENSES.md](ASSET_LICENSES.md).
 - **Portfolio Scope & Deferred Commercial Deployment:** This project is a portfolio demonstration and engineering reference — **not** a live commercial service with active customer traffic. Hosted production Supabase, Cloudflare Workers deployment, distributed edge rate limiting, and **Phase 7B** hosted Resend email activation (`EMAIL_PROVIDER=disabled` in production) remain intentionally deferred until a future commercial launch.
-- **Phase 11B Publication Status:** Local preparation is complete; remote GitHub repository creation (`wedding-management-platform`), pushing commits, enabling Private Vulnerability Reporting, and flipping visibility to public await explicit owner approval (see [FINAL_PUBLICATION_READINESS.md](FINAL_PUBLICATION_READINESS.md)).
+- **Publication Status:** Public portfolio repository live at [reyeselyrub/wedding-management-platform](https://github.com/reyeselyrub/wedding-management-platform) with credential-free standalone demo hosted at [wedding-management-platform.pages.dev](https://wedding-management-platform.pages.dev/). Commercial production deployment remains deferred.
