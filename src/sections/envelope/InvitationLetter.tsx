@@ -1,7 +1,7 @@
 import { useEffect, useRef, type Ref } from 'react';
 import { PhotoSlot } from '@/components/media/PhotoSlot';
 import { ApprovedArt } from '@/components/ornaments/ApprovedArt';
-import { HandDrawnHeart, LaceGarland } from '@/components/ornaments/LineArt';
+import { LaceGarland } from '@/components/ornaments/LineArt';
 import st from '@/components/ornaments/stationery.module.css';
 import { Button } from '@/components/ui/Button';
 import { useWedding } from '@/context/WeddingContext';
@@ -9,7 +9,7 @@ import { greeting } from '@/domain/guestDisplay';
 import { useParallax } from '@/hooks/useParallax';
 import type { InvitationContext } from '@/types';
 import { cx } from '@/utils/cx';
-import { formatDate, formatStationeryDate } from '@/utils/format';
+import { formatDate } from '@/utils/format';
 import styles from './InvitationLetter.module.css';
 
 interface InvitationLetterProps {
@@ -19,12 +19,11 @@ interface InvitationLetterProps {
 }
 
 /**
- * The personalised invitation revealed after the envelope opens: a
- * lace-bordered note and a striped photo card laid against an ivy-covered
- * wall, with the way into the website ("Enter our wedding") just beneath.
- *
- * Update 2: the formal invitation (flat-lay + names card) that used to follow
- * here is now the homepage hero of the website itself (sections/site/Hero).
+ * The personalised invitation revealed after the envelope opens: a vintage
+ * ivory Polaroid couple portrait layered on the left, the original lace-
+ * bordered burgundy invitation letter tilted gently on the right, and the
+ * Montalcino postage stamp anchoring the bottom edge against a sunlit
+ * ivy-covered Italian villa façade, with "Enter our wedding" centred beneath.
  */
 export function InvitationLetter({ invitation, onEnter, leaving }: InvitationLetterProps) {
   const sceneRef = useRef<HTMLElement>(null);
@@ -58,7 +57,16 @@ function LetterScene({ sceneRef, invitation, onEnter }: { sceneRef: Ref<HTMLElem
       </div>
 
       <div className={styles.spread}>
-        {/* The lace letter */}
+        {/* Vintage ivory Polaroid frame on the left, overlapping the letter's left margin */}
+        <aside className={styles.polaroidWrap} aria-label="A photograph of the couple">
+          <figure className={styles.polaroid}>
+            <div className={styles.polaroidPhoto}>
+              <PhotoSlot slot="letterPhotobooth" sizes="(min-width: 56rem) 20rem, (min-width: 40rem) 42vw, 68vw" art="portrait" objectPosition="50% 30%" priority />
+            </div>
+          </figure>
+        </aside>
+
+        {/* The original lace-bordered invitation letter, tilted gently counterclockwise on the right */}
         <article className={styles.laceCard}>
           <div className={cx(styles.laceCardPaper, st.scallop)}>
             <div className={cx(styles.lace, st.scallop)}>
@@ -80,31 +88,19 @@ function LetterScene({ sceneRef, invitation, onEnter }: { sceneRef: Ref<HTMLElem
               <LaceGarland className={cx(styles.garland, styles.garlandBottom)} />
             </div>
           </div>
-          {/* Approved postal mark, struck over the corner of the letter (light paper only) */}
+          {/* Approved postal mark, struck over the top-right corner of the letter */}
           <ApprovedArt name="postmark" className={styles.postmark} priority />
-          {/* Approved curved tulip stem climbing the letter's left margin */}
+          {/* Approved curved tulip stem climbing the letter's outer lower margin */}
           <ApprovedArt name="tulipStemCurved" className={styles.stem} priority />
         </article>
 
-        {/* The striped photo card, tucked behind the letter */}
-        <aside className={styles.photoCard} aria-label="A photograph of the couple">
-          <div className={cx(styles.stripes, st.scallop)}>
-            <figure className={cx(styles.booth, st.print)}>
-              <PhotoSlot slot="letterPhotobooth" sizes="(min-width: 64rem) 15rem, 46vw" art="portrait" objectPosition="50% 35%" />
-            </figure>
-            <p className={styles.moreInfo}>
-              <span aria-hidden="true">•</span> {formatStationeryDate(w.ceremony.start, w.timeZone)} <span aria-hidden="true">•</span>
-            </p>
-            <div className={styles.postage}>
-              <ApprovedArt name="postageStamp" className={styles.stamp} priority />
-            </div>
-            <HandDrawnHeart className={styles.heart} />
-          </div>
-        </aside>
+        {/* Existing Montalcino postage stamp anchoring the bottom edge of the Polaroid & letter */}
+        <div className={styles.postage} aria-hidden="true">
+          <ApprovedArt name="postageStamp" className={styles.stamp} priority />
+        </div>
       </div>
 
-      {/* The way into the website, set beneath the stationery like a reply
-          card's ribbon so it never covers the letter or the photograph. */}
+      {/* The way into the website, centred beneath the stationery composition */}
       <div className={styles.enterRow}>
         <Button size="lg" onClick={onEnter} iconAfter="arrowRight" className={styles.enter}>
           Enter our wedding

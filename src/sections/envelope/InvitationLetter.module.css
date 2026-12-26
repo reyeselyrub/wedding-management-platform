@@ -1,7 +1,11 @@
 /* ──────────────────────────────────────────────────────────────
    The invitation suite (after the envelope opens)
-   Lace letter + striped photo card against ivy, then "Enter our wedding".
-   (The flat-lay + formal card scene is now the homepage hero.)
+   Asymmetrical overlapping scrapbook composition:
+   vintage ivory Polaroid (left) + original lace letter (right,
+   tilted gently counterclockwise) + Montalcino postage stamp
+   overlapping their lower junction, set against the bright sunlit
+   ivy-covered Italian villa façade, with "Enter our wedding"
+   centred beneath.
    ────────────────────────────────────────────────────────────── */
 .suite {
   overflow-x: clip;
@@ -18,65 +22,98 @@
 .letterScene {
   position: relative;
   isolation: isolate;
-  /* The whole screen: the letter, the photo card and, beneath them, the way
-     into the website. */
   min-height: 100svh;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-content: center;
   justify-items: center;
-  padding: clamp(2.5rem, 7vh, 4.5rem) var(--gutter) clamp(2.5rem, 6vh, 3.5rem);
+  padding: max(2rem, env(safe-area-inset-top)) var(--gutter) max(2rem, env(safe-area-inset-bottom));
   overflow: hidden;
   outline: none;
 }
+
 .backdrop {
   position: absolute;
   inset: 0;
   z-index: -1;
   overflow: hidden;
-  background: #27311f;
+  background: #d8d1c4;
 }
 .backdropPhoto {
   position: absolute;
   inset: -8% 0;
-  /* The ivy façade is a bright daytime photograph: muted and deepened so the
-     ivory and burgundy stationery stays the brightest thing on screen. */
-  /* A whisper of blur hides the enlargement on tall phone screens and reads
-     as a soft photographic depth of field behind the paper. */
-  filter: saturate(0.92) brightness(0.68) contrast(1.05) blur(1px);
+  /* Bright, airy, sunlit Italian daylight — minimal toning so the villa feels natural. */
+  filter: saturate(0.95) brightness(1.02) contrast(1.01) blur(0.35px);
   will-change: transform;
 }
 @media (min-width: 48rem) {
   .backdropPhoto {
-    filter: saturate(0.92) brightness(0.66) contrast(1.05) blur(0.6px);
+    filter: saturate(0.95) brightness(1.03) contrast(1.01);
     inset: -8% -1%;
   }
 }
-/* A wine-tinted dusk over the façade, darker at the edges, to keep the
-   romantic evening mood of the suite. */
+/* Whisper-light warm daylight vignette for gentle depth without darkening the villa. */
 .backdropScrim {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 75% 65% at 50% 50%, rgb(30 12 16 / 0.05) 0%, rgb(22 10 12 / 0.6) 100%),
-    linear-gradient(180deg, rgb(48 16 22 / 0.4), rgb(40 18 20 / 0.18) 35%, rgb(26 12 12 / 0.45)),
-    rgb(70 24 32 / 0.12);
+    radial-gradient(ellipse 85% 75% at 50% 45%, rgb(255 251 244 / 0.08) 0%, rgb(48 40 30 / 0.14) 100%),
+    linear-gradient(180deg, rgb(255 250 242 / 0.06) 0%, rgb(255 250 242 / 0) 55%, rgb(40 32 24 / 0.14) 100%);
 }
 
+/* ── Overlapping stationery spread (mobile-first stacked scrapbook) ── */
 .spread {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
-  width: min(100%, 60rem);
+  align-items: start;
+  width: min(100%, 54rem);
+  padding-bottom: 1.5rem;
 }
 
-/* The lace letter */
-.laceCard {
+/* Vintage ivory Polaroid frame */
+.polaroidWrap {
+  --polaroid-from: translate3d(-12%, -18%, 0) rotate(-4deg);
   position: relative;
   z-index: 2;
-  width: min(100%, 25rem);
-  transform: rotate(-1.5deg);
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.25)) drop-shadow(0 22px 28px rgb(8 12 6 / 0.45));
+  width: min(68%, 16rem);
+  justify-self: start;
+  margin-left: 0.25rem;
+  transform: rotate(-1.2deg);
+  filter: drop-shadow(0 2px 3px rgb(35 28 20 / 0.16)) drop-shadow(0 16px 26px rgb(35 28 20 / 0.24));
+  animation: tuckOut 1.15s var(--ease-paper) 0.55s both;
+}
+.polaroid {
+  margin: 0;
+  padding: 0.65rem 0.65rem 2.4rem;
+  background:
+    radial-gradient(ellipse at 35% 15%, rgb(255 255 255 / 0.72), transparent 65%),
+    var(--texture-paper),
+    #faf6ee;
+  box-shadow:
+    inset 0 0 0 1px rgb(160 140 118 / 0.22),
+    0 1px 0 rgb(255 255 255 / 0.85);
+}
+.polaroidPhoto {
+  overflow: hidden;
+  background: #e5dfd4;
+  box-shadow: inset 0 0 0 1px rgb(40 30 22 / 0.1);
+}
+.polaroidPhoto img {
+  /* Vintage monochrome print look matching the editorial reference; source image stays full color. */
+  filter: grayscale(1) contrast(1.05) brightness(1.02);
+}
+
+/* Original lace-bordered burgundy invitation letter (preserved intact) */
+.laceCard {
+  position: relative;
+  z-index: 1;
+  width: min(94%, 25rem);
+  justify-self: end;
+  margin-top: -2.25rem;
+  transform: rotate(-2.5deg);
+  filter: drop-shadow(0 2px 3px rgb(30 22 16 / 0.2)) drop-shadow(0 20px 30px rgb(30 24 16 / 0.28));
   animation: letterRise var(--dur-cinematic) var(--ease-paper) both;
 }
 .laceCardPaper {
@@ -167,106 +204,68 @@
   text-transform: uppercase;
   color: var(--espresso-soft);
 }
-/* The approved postmark, struck lightly over the letter's top-right corner,
-   half on the lace and half off (as on the asset board, "III · The letter"). */
+/* Approved circular postmark, struck lightly over the letter's top-right corner. */
 .postmark {
   position: absolute;
   z-index: 3;
-  width: clamp(4.75rem, 17vw, 6.25rem);
+  width: clamp(4.5rem, 16vw, 6.25rem);
   right: 0.35rem;
   top: 0.2rem;
   rotate: 12deg;
   opacity: 0.92;
   pointer-events: none;
-  animation: stampIn 700ms var(--ease-settle) 1.6s both;
+  animation: stampIn 700ms var(--ease-settle) 1.5s both;
 }
-/* The approved curved tulip stem, climbing the letter's left margin. */
+/* Approved curved tulip stem tucked along the letter's right lower edge so it stays clear of the Polaroid & stamp. */
 .stem {
   position: absolute;
   z-index: 3;
-  width: clamp(4rem, 12vw, 6rem);
-  left: -2.1rem;
-  bottom: -0.9rem;
+  width: clamp(3.5rem, 11vw, 5.2rem);
+  right: -1.55rem;
+  bottom: -0.75rem;
+  scale: -1 1;
   transform-origin: bottom center;
   animation: sway 9s ease-in-out infinite;
-  --sway-from: -4deg;
+  --sway-from: 4deg;
   --sway-to: 0deg;
   pointer-events: none;
 }
 
-/* The striped photo card */
-.photoCard {
-  --tuck-from: translate3d(-10%, -55%, 0) rotate(-4deg);
-  position: relative;
-  z-index: 3;
-  width: min(80%, 17.5rem);
-  margin-top: -3.25rem;
-  justify-self: end;
-  transform: rotate(6deg);
-  filter: drop-shadow(0 2px 2px rgb(0 0 0 / 0.3)) drop-shadow(0 18px 24px rgb(8 12 6 / 0.45));
-  animation: tuckOut 1.3s var(--ease-paper) 0.8s both;
-}
-.stripes {
-  --scallop: 22px;
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 0.85rem;
-  padding: 2rem 1.6rem 1.6rem;
-  background:
-    linear-gradient(115deg, rgb(255 255 255 / 0.06), transparent 45%),
-    var(--texture-paper),
-    repeating-linear-gradient(90deg, #6e2b33 0 24px, #5c2128 24px 48px);
-}
-.booth {
-  width: 80%;
-  margin: 0;
-  transform: rotate(-2.5deg);
-}
-.moreInfo {
-  font-family: var(--font-ui);
-  font-size: 0.62rem;
-  font-weight: 600;
-  letter-spacing: 0.3em;
-  text-transform: uppercase;
-  color: var(--rose-soft);
-  white-space: nowrap;
-}
+/* Existing Montalcino postage stamp anchored along the lower edge (mobile: lower-left corner of the letter, completely clear of all text) */
 .postage {
-  width: 48%;
-  margin-left: -8%;
-  rotate: -4deg;
+  position: absolute;
+  z-index: 4;
+  width: clamp(4.2rem, 20vw, 5.2rem);
+  left: 0.25rem;
+  bottom: 0.25rem;
+  transform: rotate(-5deg);
+  filter: drop-shadow(0 2px 3px rgb(30 22 14 / 0.22)) drop-shadow(0 10px 16px rgb(30 22 14 / 0.26));
+  pointer-events: none;
 }
 .stamp {
   width: 100%;
+  height: auto;
+  display: block;
   overflow: visible;
-  animation: stampIn 700ms var(--ease-settle) 2s both;
-}
-.heart {
-  position: absolute;
-  right: 1.3rem;
-  bottom: 1.4rem;
-  width: 1.6rem;
-  color: var(--rose-soft);
-  opacity: 0.75;
+  animation: stampIn 700ms var(--ease-settle) 1.7s both;
 }
 
-/* "Enter our wedding": centred beneath the letter and the photo card. A thin
-   ivory keyline and soft shadow lift the burgundy button off the dark ivy. */
+/* "Enter our wedding": centred beneath the overlapping stationery composition. */
 .enterRow {
   position: relative;
-  z-index: 4;
+  z-index: 5;
   display: flex;
   justify-content: center;
-  margin-top: clamp(1.75rem, 4.5vh, 2.75rem);
-  animation: enterIn 900ms var(--ease-paper) 1.8s both;
+  margin-top: clamp(1.1rem, 3.2vh, 2.25rem);
+  animation: enterIn 900ms var(--ease-paper) 1.6s both;
 }
 .enter {
   box-shadow:
-    0 0 0 1px rgb(251 248 242 / 0.55),
-    0 0 0 5px rgb(251 248 242 / 0.08),
-    0 12px 26px -8px rgb(10 6 6 / 0.6);
+    0 0 0 1px rgb(251 248 242 / 0.65),
+    0 0 0 4px rgb(251 248 242 / 0.14),
+    0 12px 24px -8px rgb(24 18 14 / 0.42);
 }
+
 @keyframes enterIn {
   from {
     opacity: 0;
@@ -274,7 +273,11 @@
   }
 }
 
+/* Small phones (<= 360px) */
 @media (max-width: 22.5rem) {
+  .letterScene {
+    padding-inline: 0.75rem;
+  }
   .laceCardPaper {
     --scallop: 16px;
     padding: 11px;
@@ -282,42 +285,140 @@
   .lace {
     padding: 0.85rem 0.7rem;
   }
+  .polaroid {
+    padding: 0.5rem 0.5rem 1.8rem;
+  }
+  .stem {
+    right: -0.95rem;
+    width: 3rem;
+  }
 }
 
-@media (min-width: 56rem) {
+/* ── Tablet overlapping asymmetrical layout (48rem – 55.99rem) ── */
+@media (min-width: 48rem) and (max-width: 55.99rem) {
   .spread {
-    grid-template-columns: minmax(0, 29rem) minmax(0, 22rem);
+    grid-template-columns: minmax(0, 16.5rem) minmax(0, 23.5rem);
     justify-content: center;
-    align-items: center;
+    align-items: start;
+    padding-bottom: 1.5rem;
+  }
+  .polaroidWrap {
+    --polaroid-from: translate3d(-18%, 6%, 0) rotate(-4deg);
+    width: 100%;
+    justify-self: auto;
+    margin: 10.75rem 0 0 0;
+    transform: rotate(-0.8deg);
+  }
+  .polaroid {
+    padding: 0.8rem 0.8rem 3.25rem;
   }
   .laceCard {
     width: 100%;
+    justify-self: auto;
+    margin: 0 0 0 -1.35rem;
+    transform: rotate(-5.2deg);
+  }
+  .postage {
+    width: 5.8rem;
+    left: 33.5%;
+    top: auto;
+    bottom: 3.1rem;
+    transform: rotate(-2deg);
+  }
+}
+
+/* ── Desktop overlapping asymmetrical scrapbook layout (>= 56rem) ── */
+@media (min-width: 56rem) {
+  .spread {
+    grid-template-columns: minmax(0, 20.5rem) minmax(0, 27.5rem);
+    justify-content: center;
+    align-items: start;
+    width: min(100%, 54rem);
+    padding-bottom: 1.75rem;
+  }
+  .polaroidWrap {
+    --polaroid-from: translate3d(-18%, 6%, 0) rotate(-4deg);
+    z-index: 2;
+    width: 100%;
+    justify-self: auto;
+    margin: 7.75rem 0 0 0;
+    transform: rotate(-0.6deg);
+  }
+  .polaroid {
+    padding: 0.9rem 0.9rem 3.75rem;
+  }
+  .laceCard {
+    z-index: 1;
+    width: 100%;
+    justify-self: auto;
+    margin: 0 0 0 -1.45rem;
+    transform: rotate(-5.5deg);
   }
   .laceCardPaper {
     --scallop: 26px;
   }
-  .photoCard {
-    --tuck-from: translate3d(-62%, 2%, 0) rotate(-1deg);
-    z-index: 1;
-    width: 100%;
-    margin: 2.5rem 0 0 -2.75rem;
-    transform: rotate(8deg);
+  .postage {
+    z-index: 4;
+    width: 6.6rem;
+    left: 35.5%;
+    top: auto;
+    bottom: 1.9rem;
+    transform: rotate(-1.5deg);
   }
-  .stripes {
-    padding: 2.6rem 2rem 2rem;
+  .stem {
+    width: clamp(4.75rem, 6vw, 5.75rem);
+    right: -1.9rem;
+    bottom: -0.9rem;
+  }
+}
+
+/* ── Landscape phone / very short screens ── */
+@media (max-height: 34rem) and (orientation: landscape) {
+  .letterScene {
+    padding-block: 0.5rem;
+  }
+  .spread {
+    grid-template-columns: minmax(0, 17rem) minmax(0, 24rem);
+    justify-content: center;
+    align-items: start;
+    padding-bottom: 0.5rem;
+    zoom: 0.45;
+  }
+  .polaroidWrap {
+    width: 100%;
+    margin: 10.75rem 0 0 0;
+    transform: rotate(-0.8deg);
+  }
+  .polaroid {
+    padding: 0.7rem 0.7rem 2.9rem;
+  }
+  .laceCard {
+    width: 100%;
+    margin: 0 0 0 -1.25rem;
+    transform: rotate(-4.8deg);
+  }
+  .postage {
+    width: 5.5rem;
+    left: 34.5%;
+    top: auto;
+    bottom: 3.6rem;
+    transform: rotate(-1.8deg);
+  }
+  .enterRow {
+    margin-top: 0.55rem;
   }
 }
 
 @keyframes letterRise {
   from {
     opacity: 0;
-    transform: translate3d(0, 7vh, 0) rotate(-4deg) scale(0.97);
+    transform: translate3d(0, 7vh, 0) rotate(-7.5deg) scale(0.97);
   }
 }
 @keyframes tuckOut {
   from {
     opacity: 0;
-    transform: var(--tuck-from);
+    transform: var(--polaroid-from);
   }
   30% {
     opacity: 1;
@@ -326,7 +427,7 @@
 @keyframes stampIn {
   from {
     opacity: 0;
-    transform: rotate(-12deg) scale(1.25);
+    transform: rotate(-10deg) scale(1.22);
   }
 }
 @keyframes ink {
@@ -340,8 +441,7 @@
   }
 }
 
-/* Short desktop and laptop screens: scale the stationery down a little so the
-   letter, the photo card and "Enter our wedding" all fit in one screen. */
+/* Short desktop and laptop screens: keep Polaroid, letter, stamp, and button in one viewport. */
 @media (min-width: 56rem) and (max-height: 880px) {
   .spread {
     zoom: 0.9;
@@ -350,7 +450,7 @@
     padding-block: 1.75rem;
   }
   .enterRow {
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
   }
 }
 @media (min-width: 56rem) and (max-height: 800px) {

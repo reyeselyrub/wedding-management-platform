@@ -44,16 +44,16 @@ export const assetSlots = {
     ready: true,
   }),
   /**
-   * A-02 · The couple's photograph on the striped card: their black-and-white
-   * photo-booth picture showing the ring (supplied 1792 × 2400, cropped to 4:5).
+   * A-02 · The couple's photograph in the vintage ivory Polaroid frame on the
+   * invitation reveal screen (square 1:1 crop of the garden portrait).
    */
   letterPhotobooth: slot(
     'A-02-letter-couple-photo',
-    'letter/photobooth-ring.jpg',
-    'letter/photobooth-ring',
+    'letter/garden-couple-polaroid.jpg',
+    'letter/garden-couple-polaroid',
     [400, 720],
-    4 / 5,
-    'Alexander and Isabelle in a photo booth, Isabelle laughing and showing her engagement ring.',
+    1,
+    'Alexander and Isabelle laughing together on a gravel path in front of an ivy-covered villa garden.',
     'Couple photo',
     { ready: true },
   ),

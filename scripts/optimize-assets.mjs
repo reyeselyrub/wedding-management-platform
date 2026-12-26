@@ -47,6 +47,8 @@ const IMAGES = [
   // Pending photography (see ASSET_REQUIREMENTS.md). Skipped with a warning until the file exists.
   { in: 'letter/ivy-facade.jpg', out: 'letter/ivy-facade', widths: [768, 1280, 1920, 2752], quality: { avif: 50, webp: 70, jpg: 74 } },
   { in: 'letter/photobooth-ring.jpg', out: 'letter/photobooth-ring', widths: [400, 720], crop: { left: 0, top: 0.02, width: 1, height: 0.9375 }, quality: { avif: 56, webp: 74, jpg: 78 } },
+  // Vintage Polaroid couple portrait for the invitation reveal screen (square 1:1 crop centered on the couple).
+  { in: 'letter/garden-couple-polaroid.jpg', out: 'letter/garden-couple-polaroid', widths: [400, 720], crop: { left: 0, top: 0.14, width: 1, height: 0.7461 }, quality: { avif: 58, webp: 78, jpg: 82 } },
   { in: 'venue/villa-hillside.jpg', out: 'venue/villa-hillside', widths: [640, 1024, 1600], quality: { avif: 55, webp: 74, jpg: 78 } },
   // The couple's ivory wax seal (transparent PNG): AVIF + WebP + PNG, alpha preserved.
   { in: 'envelope/wax-seal.png', out: 'envelope/wax-seal', widths: [160, 320, 480], alpha: true, quality: { avif: 60, webp: 82 } },
